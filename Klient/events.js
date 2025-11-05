@@ -66,12 +66,10 @@ roll.addEventListener('click', () => {
 
     let throwCount = game.getThrowCount();
     let changeTurn = turn.textContent = 'Turn: ' + throwCount;
-    if (game.getThrowCount() !== 3) {
-        changeTurn;
-    } else {
+    if (game.getThrowCount() === 3) {
         roll.disabled = true;
-        changeTurn;
     }
+    changeTurn;
     opdaterResultat()
 })
 
