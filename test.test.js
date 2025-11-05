@@ -1,4 +1,4 @@
-import {Yatzy}  from "./Logik.js"
+import {Yatzy}  from "./Server/Logik.js"
 import{assert} from "chai";
 
 describe("Yatzy logik", () => {

@@ -1,4 +1,4 @@
-import {Yatzy} from "./Logik.js"
+import {Yatzy} from "../Server/Logik.js"
 
 // Lav et nyt spil
 const game = new Yatzy();

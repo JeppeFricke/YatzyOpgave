@@ -2,7 +2,7 @@
   "name": "dis-projekter",
   "version": "1.0.0",
   "description": "",
-  "main": "Logik.js",
+  "main": "../Server/Logik.js",
   "type": "module",
   "scripts": {
     "test": "mocha"
