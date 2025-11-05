@@ -17,9 +17,7 @@ export class Yatzy {
         return sum;
     }
 
-    getBonus() {
-        return this.getSum() >= 63 ? 50 : 0;
-    }
+
 
     getTotal() {
         let sum = 0;
@@ -27,7 +25,7 @@ export class Yatzy {
             if (r.setFixed) {
                 sum += r.value;
             }
-            sum += this.getBonus();
+            sum += this.getSum() >= 63 ? 50 : 0; //bonus
         }
         return sum;
     }

@@ -58,8 +58,8 @@ roll.addEventListener('click', () => {
             terningeDiv.className = "terning terning-" + val;
     });
 
-    let throwCount = game.getThrowCount();
-    turn.textContent = 'Turn: ' + throwCount;
+    // let throwCount = game.getThrowCount();
+    turn.textContent = 'Turn: ' + game.getThrowCount();
 
     if (game.getThrowCount() === 3) {
         roll.disabled = true;
@@ -79,6 +79,7 @@ terninger.forEach((t, i) => {
         hold[i] = !hold[i];
         t.classList.toggle('held')
     })
+
 })
 
 
