@@ -18,17 +18,13 @@ export class Yatzy {
     }
 
     getBonus() {
-        let sum = 0;
-        for (let i = 0; i < 5; i++) {
-            sum += this.playerResults[i];
-        }
-        return sum >= 63 ? 50 : 0;
+        return this.getSum() >= 63 ? 50 : 0;
     }
 
     getTotal() {
         let sum = 0;
         for (const r of this.playerResults) {
-            if (r.setFixed === true) {
+            if (r.setFixed) {
                 sum += r.value;
             }
             sum += this.getBonus();
