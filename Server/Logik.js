@@ -2,23 +2,11 @@ export class Yatzy {
     constructor() {
         this.values = new Array(5).fill(0); // 5 terninger med 0 værdi
         this.throwCount = 0;
-        this.sum = 0;
-        this.total = 0;
-        this.resultater = [];
+        this.results = [15];
     }
-
-    getResultater(){
-        return this.resultater;
-    }
-
-
 
     getSum() {
-        return this.sum;
-    }
-
-    setSum(nySum) {
-        return this.sum = nySum;
+        return this.sum; // ÆNDRE
     }
 
     getBonus() {
@@ -26,11 +14,7 @@ export class Yatzy {
     }
 
     getTotal() {
-        return this.total;
-    }
-
-    setTotal(nyTotal) {
-        return this.total = nyTotal;
+        return this.total; // ÆNDRE
     }
 
     /**
@@ -77,22 +61,37 @@ export class Yatzy {
      * if you don't want use it.
      */
     getResults() {
-        let results = [15];
         for (let i = 0; i <= 5; i++) {
-            results[i] = this.sameValuePoints(i + 1);
+            this.results[i] = this.sameValuePoints(i + 1);
         }
-        results[6] = this.onePairPoints();
-        results[7] = this.twoPairPoints();
-        results[8] = this.threeSamePoints();
-        results[9] = this.fourSamePoints();
-        results[10] = this.fullHousePoints();
-        results[11] = this.smallStraightPoints();
-        results[12] = this.largeStraightPoints();
-        results[13] = this.chancePoints();
-        results[14] = this.yatzyPoints();
+        this.results[6] = this.onePairPoints();
+        this.results[7] = this.twoPairPoints();
+        this.results[8] = this.threeSamePoints();
+        this.results[9] = this.fourSamePoints();
+        this.results[10] = this.fullHousePoints();
+        this.results[11] = this.smallStraightPoints();
+        this.results[12] = this.largeStraightPoints();
+        this.results[13] = this.chancePoints();
+        this.results[14] = this.yatzyPoints();
 
+        return this.results;
+    }
 
-        return results;
+    opdRes(i){
+
+        if (this.results[i] <= 5) {
+            game.opdSum(value);
+            sum.value = game.getSum();
+        }
+
+        if (game.getSum() >= 63 && !haftBonus) { //bruger haftBonus for kun at give bonus en gang
+            bonus.value = game.getBonus();
+            game.opdTotal(game.getBonus());
+            haftBonus = true;
+        }
+
+        game.opdTotal(value);
+        total.value = game.getTotal();
     }
 
 // -------------------------------------------------------------------------
@@ -286,13 +285,5 @@ export class Yatzy {
             }
         }
         return result;
-    }
-
-    opdSum(nyt) {//opdaterer vores sum
-        return this.setSum(nyt + this.getSum())
-    }
-
-    opdTotal(ny) {//opdaterer vores total
-        return this.setTotal(ny + this.getTotal())
     }
 }
