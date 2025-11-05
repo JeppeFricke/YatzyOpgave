@@ -4,11 +4,7 @@ export class Yatzy {
         this.values = new Array(5).fill(0); // 5 terninger med 0 værdi
         this.throwCount = 0;
         this.results = [15];
-        this.playerResults = {};
-
-        for (let i = 0; i < 15; i++) {
-            this.playerResults[i] = {value: 0, setFixed: false};
-        }
+        this.playerResults = new Array(15).fill({value: 0, setFixed: false});
     }
 
     getSum() {
@@ -102,8 +98,6 @@ export class Yatzy {
 
     opdPlayerResult(i){//resultater skal opdateres somehow
         this.playerResults[i] = {value: this.results[i], setFixed: true};
-        console.log(this.playerResults[i]);
-        console.log(this.getSum())
     }
 
 // -------------------------------------------------------------------------
