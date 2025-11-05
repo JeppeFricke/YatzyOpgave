@@ -10,7 +10,7 @@ export class Yatzy {
     getSum() {
         let sum = 0;
         for (let i = 0; i < 5; i++) {
-            if(this.playerResults[i].setFixed === true){
+            if(this.playerResults[i].setFixed){
                 sum += this.playerResults[i].value;
             }
         }
@@ -28,7 +28,7 @@ export class Yatzy {
     getTotal() {
         let sum = 0;
         for (const r of this.playerResults) {
-            if (r.setFixed === true) {
+            if (r.setFixed) {
                 sum += r.value;
             }
             sum += this.getBonus();
