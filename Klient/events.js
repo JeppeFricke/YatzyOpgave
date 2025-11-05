@@ -45,7 +45,7 @@ function opret() {
 // Opretter labels og knapper til resultaterne
 opret();
 // Laver listener på resultatknapperne, så man kan trykke og vælge 1 resultat pr. runde
-lockResult()
+opdAktResultat()
 
 //når der trykkes på knap -> rul alle 5 terninger
 roll.addEventListener('click', () => {
@@ -65,12 +65,13 @@ roll.addEventListener('click', () => {
     });
 
     let throwCount = game.getThrowCount();
-    let changeTurn = turn.textContent = 'Turn: ' + throwCount;
+    turn.textContent = 'Turn: ' + throwCount;
+
     if (game.getThrowCount() === 3) {
         roll.disabled = true;
     }
-    changeTurn;
-    opdaterResultat()
+
+    updaterResult()
 })
 
 /*
@@ -87,50 +88,39 @@ terninger.forEach((t, i) => {
 
 
 //----------------dette er anden div----------------
-function opdaterResultat() {
-    const results = game.getResults();
-    const resultButton = divResult.querySelectorAll(".result");
-
-    resultButton.forEach((btn, i) => {
-        if (!btn.disabled || !btn.classList.contains('locked')) {
-            btn.textContent = String(results[i]);
-        }
-    });
-
-    // efter roll → gør ulåste knapper aktive igen
-    resultButton.forEach((btn) => {
-        if (!btn.classList.contains('locked')) {
-            btn.disabled = false;
-        }
-    });
-}
-
-function lockResult() {
+function updaterResult() {
     const resultButton = divResult.querySelectorAll(".result");
 
     resultButton.forEach((btn, i) => {
         btn.addEventListener('click', () => {
-            if (btn.disabled) return; // allerede låst
+            if (btn.disabled) return;
 
-            let value = Number(btn.textContent);
+            game.opdPlayerResult(i);
 
-            let sum = document.querySelector('#sumbox');
-            let total = document.querySelector('#totalbox');
-            let bonus = document.querySelector('#bonusbox');
-
-            // lås den valgte knap permanent
+            // Lås valgt knap permanent
             btn.disabled = true;
             btn.classList.add('locked');
 
-            // lås alle knapper midlertidigt
+            // Lås alle andre midlertidigt
             resultButton.forEach((r) => {
                 if (!r.classList.contains('locked')) {
                     r.disabled = true;
                 }
             });
             reset();
-
         });
+    });
+}
+
+function opdAktResultat() {
+    const results = game.getResults();
+    const resultButton = divResult.querySelectorAll(".result");
+
+    resultButton.forEach((btn, i) => {
+        if (!btn.classList.contains('locked')) {
+            btn.textContent = String(results[i]);
+            btn.disabled = false;
+        }
     });
 }
 
