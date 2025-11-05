@@ -2,7 +2,11 @@ export class Yatzy {
     constructor() {
         this.values = new Array(5).fill(0); // 5 terninger med 0 værdi
         this.throwCount = 0;
-        this.results = [15];
+        this.playerResults = {};
+
+        for (let i = 0; i < 15; i++) {
+            this.playerResults[i] = {value: 0, fixed: false};
+        }
     }
 
     getSum() {
@@ -78,20 +82,21 @@ export class Yatzy {
      * if you don't want use it.
      */
     getResults() {
+        let results = [15];
         for (let i = 0; i <= 5; i++) {
-            this.results[i] = this.sameValuePoints(i + 1);
+            results[i] = this.sameValuePoints(i + 1);
         }
-        this.results[6] = this.onePairPoints();
-        this.results[7] = this.twoPairPoints();
-        this.results[8] = this.threeSamePoints();
-        this.results[9] = this.fourSamePoints();
-        this.results[10] = this.fullHousePoints();
-        this.results[11] = this.smallStraightPoints();
-        this.results[12] = this.largeStraightPoints();
-        this.results[13] = this.chancePoints();
-        this.results[14] = this.yatzyPoints();
+        results[6] = this.onePairPoints();
+        results[7] = this.twoPairPoints();
+        results[8] = this.threeSamePoints();
+        results[9] = this.fourSamePoints();
+        results[10] = this.fullHousePoints();
+        results[11] = this.smallStraightPoints();
+        results[12] = this.largeStraightPoints();
+        results[13] = this.chancePoints();
+        results[14] = this.yatzyPoints();
 
-        return this.results;
+        return results;
     }
 
     opdRes(i){
