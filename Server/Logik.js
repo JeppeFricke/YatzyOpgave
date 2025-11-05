@@ -29,6 +29,7 @@ export class Yatzy {
             if (r.fixed === true) {
                 sum += r.value;
             }
+            sum += this.getBonus();
         }
         return sum;
     }
@@ -95,15 +96,12 @@ export class Yatzy {
 
     opdRes(i){
 
-        if (this.results[i] <= 5) {
-            game.opdSum(value);
-            sum.value = game.getSum();
-        }
 
-        if (game.getSum() >= 63 && !haftBonus) { //bruger haftBonus for kun at give bonus en gang
+
+        if (game.getSum() >= ) { //bruger haftBonus for kun at give bonus en gang
             bonus.value = game.getBonus();
             game.opdTotal(game.getBonus());
-            haftBonus = true;
+
         }
 
         game.opdTotal(value);

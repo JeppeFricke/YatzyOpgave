@@ -58,7 +58,7 @@ roll.addEventListener('click', () => {
 
     //opdater HTML så terninger viser de rigtige sider
     values.forEach((val, i) => {
-        if (!hold[i]) {
+        if (!hold[i]) { // muligvis slet denne if da vi kontrollerer i logik i throwdice[holds]
             const terningeDiv = document.getElementById("terning" + (i + 1));
             terningeDiv.className = "terning terning-" + val;
         }
