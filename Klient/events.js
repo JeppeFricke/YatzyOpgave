@@ -68,8 +68,7 @@ roll.addEventListener('click', () => {
     }
 
     updaterResult()
-    let sum = document.querySelector("#sumbox")
-     sum.textContent = 5;
+
 })
 
 /*

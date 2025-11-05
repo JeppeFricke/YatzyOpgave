@@ -9,9 +9,9 @@ export class Yatzy {
 
     getSum() {
         let sum = 0;
-        for (const r of this.playerResults) {
-            if (r.setFixed === true) {
-                sum += r.value;
+        for (let i = 0; i < 5; i++) {
+            if(this.playerResults[i].setFixed === true){
+                sum += this.playerResults[i].value;
             }
         }
         return sum;
