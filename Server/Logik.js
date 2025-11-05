@@ -7,7 +7,6 @@ export class Yatzy {
         this.total = 0;
     }
 
-
     getSum() {
         return this.sum;
     }
