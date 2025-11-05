@@ -116,7 +116,7 @@ function lockResult() {
 
             let sum = document.querySelector('#sumbox');
             let total = document.querySelector('#totalbox');
-            let bonus = document.querySelector('#bonusbox');
+
 
             // lås den valgte knap permanent
             btn.disabled = true;
