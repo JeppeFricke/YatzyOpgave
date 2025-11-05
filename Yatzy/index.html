@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <script type="module" src = 'events.js' defer></script>
+    <script type="module" src = 'Logik.js' defer></script>
+    <link rel = "stylesheet" type="text/css" href="styles.css">
+
+    <title>yatzy projekt</title>
+</head>
+<body>
+<div id="Terninger">
+    <div class = "terning-holder"> <!--bruger terning-holder for at samle terninger i en container -->
+        <div id="terning1" class="terning terning-1"></div>
+        <div id="terning2" class="terning terning-1"></div>
+        <div id="terning3" class="terning terning-1"></div>
+        <div id="terning4" class="terning terning-1"></div>
+        <div id="terning5" class="terning terning-1"></div>
+
+    </div>
+    <label id="Turn">Turn: 0</label>
+    <button id="Roll">Roll</button>
+</div>
+
+<div id="Resultat">
+
+    <label for="sumbox" id="sum">Sum</label><input type="text" id="sumbox" readonly><!--skriver readonly for at man ikke kan skrive i den -->
+    <label for="bonusbox" id="bonus">Bonus</label><input type="text" id="bonusbox" readonly>
+    <label for="totalbox" id="total">Total</label><input type="text" id="totalbox" readonly>
+</div>
+</body>
+</html>

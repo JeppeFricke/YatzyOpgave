@@ -1,0 +1,83 @@
+body{
+    background: linear-gradient(135deg,
+    color-mix(in srgb, hotpink 50%, yellow 50%),
+    color-mix(in srgb, cyan 40%, magenta 60%));
+}
+
+.terning{
+    width: 64px;
+    height: 64px;
+    display: inline-block;
+    background-size: cover;
+    margin: 5px;
+}
+.terning-1{background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Dice-1-b.svg/900px-Dice-1-b.svg.png?20231029222439")}
+.terning-2{background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Dice-2-b.svg/900px-Dice-2-b.svg.png?20231029222526")}
+.terning-3{background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Dice-3-b.svg/900px-Dice-3-b.svg.png?20231029222626")}
+.terning-4{background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Dice-4-b.svg/900px-Dice-4-b.svg.png?20231029222734")}
+.terning-5{background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Dice-5-b.svg/900px-Dice-5-b.svg.png?20231029222800")}
+.terning-6{background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Dice-6-b.svg/900px-Dice-6-b.svg.png?20231029222821")}
+
+.held{ /*vi sørger for at vores terninger ikke ændrer størrelse ved hjælp af box sizing*/
+    border: 3px solid lightskyblue; /*fast tykkelse*/
+    box-sizing:border-box;/*inkluderer border i vores elements størrelse */
+}
+#Roll{
+    width: 100px;
+    height: 50px;
+    margin-left: 230px;
+
+
+}
+.label{
+    display: inline-block;
+    width: 150px;
+    text-align: left;
+}
+.result{
+    display: inline-block;
+    text-align: left;
+    border: 2px solid grey;
+    width: 50px;
+    position: relative;
+    /*bruger position relative for at kunne skubbe .result rundt og sammentidig kan vi bruge den
+    som pejlemærke til andet som bruger position relative.*/
+}
+
+.locked{
+    border: 5px solid lightskyblue;
+    background: grey;
+}
+#sum{
+    position:absolute;
+    top:250px;
+    left:250px;
+}
+#sumbox{
+    position: absolute;
+    top:250px;
+    left:300px;
+    width:50px;
+}
+#bonus{
+    position: absolute;
+    top:300px;
+    left:250px;
+}
+#bonusbox{
+     position: absolute;
+     top:300px;
+     left:300px;
+     width:50px;
+ }
+#total{
+    position: absolute;
+    top:675px;
+    left:250px;
+}
+#totalbox{
+     position: absolute;
+     top:675px;
+     left:300px;
+     width:50px;
+ }
