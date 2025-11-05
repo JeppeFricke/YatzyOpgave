@@ -4,8 +4,7 @@ import {Yatzy} from "../Server/Logik.js"
 const game = new Yatzy();
 
 //find roll knap
-let hold = new Array(5);
-hold.fill(false);
+let hold = new Array(5).fill(false);
 
 const labels = [
     '1-s',
@@ -29,7 +28,6 @@ const terninger = document.querySelectorAll('.terning')
 const turn = document.querySelector('#Turn')
 let roll = document.querySelector('#Roll');
 const divResult = document.querySelector('#Resultat')
-let haftBonus = false;
 
 function opret() {
     for (let i = 0; i < labels.length; i++) {
@@ -113,7 +111,6 @@ function lockResult() {
             if (btn.disabled) return; // allerede låst
 
             let value = Number(btn.textContent);
-
             let sum = document.querySelector('#sumbox');
             let total = document.querySelector('#totalbox');
 

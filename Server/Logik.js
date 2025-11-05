@@ -236,7 +236,7 @@ export class Yatzy {
      * Return 0, if the dice aren't showing 1,2,3,4,5.
      */
     smallStraightPoints() {
-        let result = 0;
+
         let isStraight = true;
         let frequencyArray = this.frequency();
 
@@ -245,10 +245,7 @@ export class Yatzy {
                 isStraight = false;
             }
         }
-        if (isStraight) {
-            result = 15;
-        }
-        return result;
+        return isStraight ? 15 : 0;
     }
 
     /**
@@ -256,14 +253,10 @@ export class Yatzy {
      * Return 0, if the dice aren't showing 2,3,4,5,6.
      */
     largeStraightPoints() {
-        let result = 0;
         let frequencyArray = this.frequency();
         let largeStraight = [0, 0, 1, 1, 1, 1, 1];
 
-        if (this.arraysEqual(frequencyArray, largeStraight)) {
-            result = 20;
-        }
-        return result;
+        return this.arraysEqual(frequencyArray,largeStraight) ? 20 : 0;
     }
 
     arraysEqual(a, b) {
