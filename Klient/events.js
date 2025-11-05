@@ -120,20 +120,6 @@ function lockResult() {
             let total = document.querySelector('#totalbox');
             let bonus = document.querySelector('#bonusbox');
 
-            if (i <= 5) {
-                game.opdSum(value);
-                sum.value = game.getSum();
-            }
-
-            if (game.getSum() >= 63 && !haftBonus) { //bruger haftBonus for kun at give bonus en gang
-                bonus.value = game.getBonus();
-                game.opdTotal(game.getBonus());
-                haftBonus = true;
-            }
-
-            game.opdTotal(value);
-            total.value = game.getTotal();
-
             // lås den valgte knap permanent
             btn.disabled = true;
             btn.classList.add('locked');
