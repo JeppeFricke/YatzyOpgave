@@ -121,7 +121,6 @@ function updaterResult() {
     });
 }
 
-
 function reset() {// reset runde
     hold.fill(false);
     roll.disabled = false;
