@@ -5,14 +5,14 @@ export class Yatzy {
         this.playerResults = {};
 
         for (let i = 0; i < 15; i++) {
-            this.playerResults[i] = {value: 0, fixed: false};
+            this.playerResults[i] = {value: 0, setFixed: false};
         }
     }
 
     getSum() {
         let sum = 0;
-        for (const r of this.results) {
-            if (r.fixed === true) {
+        for (const r of this.playerResults) {
+            if (r.setFixed === true) {
                 sum += r.value;
             }
         }
@@ -22,15 +22,15 @@ export class Yatzy {
     getBonus() {
         let sum = 0;
         for (let i = 0; i < 5; i++) {
-            sum += this.results[i];
+            sum += this.playerResults[i];
         }
         return sum >= 63 ? 50 : 0;
     }
 
     getTotal() {
         let sum = 0;
-        for (const r of this.results) {
-            if (r.fixed === true) {
+        for (const r of this.playerResults) {
+            if (r.setFixed === true) {
                 sum += r.value;
             }
             sum += this.getBonus();
@@ -99,18 +99,9 @@ export class Yatzy {
         return results;
     }
 
-    opdRes(i){
+    opdRes(i){//resultater skal opdateres somehow
 
 
-
-        if (game.getSum() >= ) { //bruger haftBonus for kun at give bonus en gang
-            bonus.value = game.getBonus();
-            game.opdTotal(game.getBonus());
-
-        }
-
-        game.opdTotal(value);
-        total.value = game.getTotal();
     }
 
 // -------------------------------------------------------------------------
