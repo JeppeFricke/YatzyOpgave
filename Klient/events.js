@@ -5,7 +5,7 @@ const game = new Yatzy();
 
 //find roll knap
 let hold = new Array(5).fill(false);
-
+let sum = document.querySelector("#sum")
 const labels = [
     '1-s',
     '2-s',
@@ -70,6 +70,8 @@ roll.addEventListener('click', () => {
     }
 
     updaterResult()
+    let sum = document.querySelector("#sumbox")
+     sum.textContent = 5;
 })
 
 /*
