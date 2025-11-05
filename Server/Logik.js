@@ -102,6 +102,8 @@ export class Yatzy {
 
     opdPlayerResult(i){//resultater skal opdateres somehow
         this.playerResults[i] = {value: this.results[i], setFixed: true};
+        console.log(this.playerResults[i]);
+        console.log(this.getSum())
     }
 
 // -------------------------------------------------------------------------

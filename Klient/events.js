@@ -42,8 +42,6 @@ function opret() {
 
 // Opretter labels og knapper til resultaterne
 opret();
-// Laver listener på resultatknapperne, så man kan trykke og vælge 1 resultat pr. runde
-opdAktResultat()
 
 //når der trykkes på knap -> rul alle 5 terninger
 roll.addEventListener('click', () => {
@@ -108,11 +106,9 @@ function updaterResult() {
             reset();
         });
     });
-}
 
-function opdAktResultat() {
+    // Sætter resultatet ind på div. pladser
     const results = game.getResults();
-    const resultButton = divResult.querySelectorAll(".result");
 
     resultButton.forEach((btn, i) => {
         if (!btn.classList.contains('locked')) {
@@ -121,6 +117,7 @@ function opdAktResultat() {
         }
     });
 }
+
 
 function reset() {// reset runde
     hold.fill(false);
