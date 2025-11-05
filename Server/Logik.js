@@ -10,7 +10,11 @@ export class Yatzy {
     }
 
     getBonus() {
-        return 50;
+        let sum = 0;
+        for (let i = 0; i < 5; i++) {
+            sum += this.results[i];
+        }
+        return sum >= 63 ? 50 : 0;
     }
 
     getTotal() {
