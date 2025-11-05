@@ -91,6 +91,7 @@ export class Yatzy {
         results[13] = this.chancePoints();
         results[14] = this.yatzyPoints();
 
+
         return results;
     }
 
