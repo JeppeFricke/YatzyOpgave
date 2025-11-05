@@ -3,9 +3,14 @@ export class Yatzy {
         this.values = new Array(5).fill(0); // 5 terninger med 0 værdi
         this.throwCount = 0;
         this.sum = 0;
-        this.bonus = 50;
         this.total = 0;
+        this.resultater = [];
     }
+
+    getResultater(){
+        return this.resultater;
+    }
+
 
 
     getSum() {
@@ -17,7 +22,7 @@ export class Yatzy {
     }
 
     getBonus() {
-        return this.bonus;
+        return 50;
     }
 
     getTotal() {
