@@ -6,7 +6,13 @@ export class Yatzy {
     }
 
     getSum() {
-        return this.sum; // ÆNDRE
+        let sum = 0;
+        for (const r of this.results) {
+            if (r.fixed === true) {
+                sum += r.value;
+            }
+        }
+        return sum;
     }
 
     getBonus() {
@@ -14,7 +20,13 @@ export class Yatzy {
     }
 
     getTotal() {
-        return this.total; // ÆNDRE
+        let sum = 0;
+        for (const r of this.results) {
+            if (r.fixed === true) {
+                sum += r.value;
+            }
+        }
+        return sum;
     }
 
     /**
