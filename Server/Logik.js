@@ -99,18 +99,9 @@ export class Yatzy {
         return results;
     }
 
-    opdRes(i){
+    opdRes(i){//resultater skal opdateres somehow
 
 
-
-        if (game.getSum() >= ) { //bruger haftBonus for kun at give bonus en gang
-            bonus.value = game.getBonus();
-            game.opdTotal(game.getBonus());
-
-        }
-
-        game.opdTotal(value);
-        total.value = game.getTotal();
     }
 
 // -------------------------------------------------------------------------
