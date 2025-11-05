@@ -110,10 +110,14 @@ function updaterResult() {
 
     // Sætter resultatet ind på div. pladser
     const results = game.getResults();
+    const totalBox = document.querySelector('#totalbox');
+    const sumBox = document.querySelector('#sumbox');
 
     resultButton.forEach((btn, i) => {
         if (!btn.classList.contains('locked')) {
             btn.textContent = String(results[i]);
+            totalBox.value = String(game.getTotal())
+            sumBox.value = String(game.getSum());
             btn.disabled = false;
         }
     });
