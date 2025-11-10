@@ -1,7 +1,7 @@
 import {Yatzy} from "../Server/Logik.js"
 
 // Lav et nyt spil
-const game = new Yatzy();
+// const game = new Yatzy();
 
 // Find roll knap
 let hold = new Array(5).fill(false);
