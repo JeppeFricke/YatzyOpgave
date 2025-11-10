@@ -60,6 +60,9 @@ app.get('/game',(req,res) =>{
     }
     res.render('Game',{name})
 })
+app.get('/game', (req, res) => {
+    res.redirect('/index.html');
+});
 
 
 app.listen(port,host, () => console.log('Lytter på port ' + port + ' ...'));
