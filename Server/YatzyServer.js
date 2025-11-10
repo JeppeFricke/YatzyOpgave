@@ -34,6 +34,24 @@ app.get('/lobby', (req, res) => {
 });
 
 
+app.post('/game',(req,res) => {
+    let holds = req.body.holds;
+
+    if (holds.length !== 5){
+        return res.status(400).send("holds skal have 5 booleans")
+    }
+
+    let values = game.throwDice(holds);
+
+    res.json({
+        values: values,
+        throwCount: game.getThrowCount(),
+        results: game.getResults(),
+        sum: game.getSum(),
+        total: game.getTotal()
+    })
+
+})
 
 
 
