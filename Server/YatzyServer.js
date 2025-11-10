@@ -4,6 +4,7 @@ import path from 'path';
 import {Yatzy} from "./Logik.js";
 import { fileURLToPath } from 'url';
 
+
 const app = express();
 
 const host = 'localhost';
@@ -24,8 +25,8 @@ const game = new Yatzy();
 app.post('/lobby', (req, res) => {
     let name = req.body.Brugernavn;
     req.session.Brugernavn = name;
-    game.setName(name); // opdater navnet i game
-    res.redirect('/lobby'); // 👈 redirect er nødvendigt!
+    game.setName(name);
+    res.redirect('/lobby');
 });
 
 // send player results.
@@ -50,10 +51,7 @@ app.post('/game',(req,res) => {
         sum: game.getSum(),
         total: game.getTotal()
     })
-
 })
-
-
 
 
 app.listen(port,host, () => console.log('Lytter på port ' + port + ' ...'));
