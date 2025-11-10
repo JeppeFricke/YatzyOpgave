@@ -13,11 +13,12 @@ const port = 8000;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-app.set("views", __dirname + "/views");
+app.set("views", path.join(__dirname, "../views"));
 app.set('view engine', 'pug');
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, '../views')));
 app.use(express.static(__dirname + '/filer'));
 app.use(sessions({ secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false }));
 
