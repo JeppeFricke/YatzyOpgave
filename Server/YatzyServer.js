@@ -15,7 +15,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 app.set("views", __dirname + "/views");
 app.set('view engine', 'pug');
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname + '/filer'));
@@ -72,9 +71,7 @@ app.get('/game',(req,res) =>{
     }
     res.render('Game',{name})
 })
-app.get('/game', (req, res) => {
-    res.redirect('/index.html');
-});
+
 
 
 app.listen(port,host, () => console.log('Lytter på port ' + port + ' ...'));
