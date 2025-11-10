@@ -24,14 +24,20 @@ const game = new Yatzy();
 app.post('/lobby', (req, res) => {
     let name = req.body.Brugernavn;
     req.session.Brugernavn = name;
-    res.redirect('/lobby');
+    // res.redirect('/lobby');
 });
-
+//får resultater
 app.get('/lobby', (req, res) => {
     let name = req.session.Brugernavn;
     res.render('lobby', { name });
     game.setName(name);
 });
+
+// send player results.
+app.post('/lobby',(req,res)=>{
+    let indsend = game.playerResults;
+    res.render('Lobby', indsend);
+})
 
 
 app.post('/game',(req,res) => {

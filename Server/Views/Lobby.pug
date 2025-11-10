@@ -2,7 +2,7 @@ doctype html
 html
     head
         title Lobby
-        link (rel = "stylesheet" href = stil.css)
+        link(rel="stylesheet" href="/stil.css")
 body
     h1 Lobby
 
@@ -14,10 +14,10 @@ body
     table(border="1")
         tr
             th navn
-            th ID
             th score
         each user in users
             tr
-                td= user.navn
-                td= user.id
-                td= user.score
+                td= user.name
+                td= user.value
+
+    button Start game
