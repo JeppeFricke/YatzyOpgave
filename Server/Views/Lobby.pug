@@ -1,10 +1,11 @@
 script.
-    async function startGame(name){ //start spil
-        try{
-        window.location.href = "/index.html"
-    }catch(e){
-    console.log("fejl",e);}}
-
+    async function startGame() { //start spil
+    const name = document.querySelector('input[name = "Brugernavn"]').value
+        if(!name){
+            alert ("indtast et navn først")
+        }
+        window.location.href = 'game.pug'
+    }
 
 
 doctype html
