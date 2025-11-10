@@ -17,8 +17,6 @@ export class Yatzy {
         return sum;
     }
 
-
-
     getTotal() {
         let sum = 0;
         for (const r of this.playerResults) {
