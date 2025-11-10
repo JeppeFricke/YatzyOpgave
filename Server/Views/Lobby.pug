@@ -1,11 +1,10 @@
 script.
-    async function startGame() { //start spil
-    const name = document.querySelector('input[name = "Brugernavn"]').value
-        if(!name){
-            alert ("indtast et navn først")
-        }
-        window.location.href = 'game.pug'
-    }
+    async function startGame(){ //start spil
+        try{
+        window.location.href = "/game"
+    }catch(e){
+    console.log("fejl",e);}}
+
 
 
 doctype html
@@ -13,7 +12,6 @@ html
     head
         title Yatzy lobby
         link(rel="stylesheet" href="/stil.css")
-
 
 body
     h1 Yatzy Lobby
