@@ -4,6 +4,7 @@ import path from 'path';
 import {Yatzy} from "./Logik.js";
 import { fileURLToPath } from 'url';
 
+
 const app = express();
 
 const host = 'localhost';
@@ -16,6 +17,7 @@ app.set("views", __dirname + "/views");
 app.set('view engine', 'pug');
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname + '/filer'));
 app.use(sessions({ secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false }));
 
@@ -24,8 +26,8 @@ const game = new Yatzy();
 app.post('/lobby', (req, res) => {
     let name = req.body.Brugernavn;
     req.session.Brugernavn = name;
-    game.setName(name); // opdater navnet i game
-    res.redirect('/lobby'); // 👈 redirect er nødvendigt!
+    game.setName(name);
+    res.redirect('/lobby');
 });
 
 // send player results.
@@ -50,7 +52,6 @@ app.post('/game',(req,res) => {
         sum: game.getSum(),
         total: game.getTotal()
     })
-
 })
 app.get('/game',(req,res) =>{
     const name = req.session.Brugernavn
@@ -59,8 +60,6 @@ app.get('/game',(req,res) =>{
     }
     res.render('Game',{name})
 })
-
-
 
 
 app.listen(port,host, () => console.log('Lytter på port ' + port + ' ...'));
