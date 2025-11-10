@@ -1,23 +1,23 @@
 doctype html
 html
     head
-        title Lobby
+        title Yatzy lobby
         link(rel="stylesheet" href="/stil.css")
 body
-    h1 Lobby
+    h1 Yatzy Lobby
 
-    p Indtast navn
-    input(type="text" name="Brugernavn" placeholder="Skriv navn")
-    button Opret spiller
+    p
+        | Indtast navn
+        input(type="text" name="Brugernavn" placeholder="Skriv navn")
+        button Opret spiller
 
     h2 Scoreoversigt
-    table(border="1")
-        tr
-            th navn
-            th score
-        each user in users
+        table(border="1")
             tr
-                td= user.name
-                td= user.value
+                th Name
+                th Score
+            tr
+                td= name
+                td= totalScore
 
     button Start game
