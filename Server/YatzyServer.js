@@ -8,7 +8,7 @@ const app = express();
 
 const host = 'localhost';
 const port = 8000;
-//http://localhost:8000/lobby
+//http://localhost:8000/lobbyx
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -51,6 +51,13 @@ app.post('/game',(req,res) => {
         total: game.getTotal()
     })
 
+})
+app.get('/game',(req,res) =>{
+    const name = req.session.Brugernavn
+    if(!name){
+        return res.redirect('/lobby')
+    }
+    res.render('Game',{name})
 })
 
 
