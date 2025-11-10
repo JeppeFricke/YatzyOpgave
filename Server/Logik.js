@@ -8,7 +8,9 @@ export class Yatzy {
     }
 
     setName(name){
-        this.playerResults[name] = name;
+        this.playerResults.forEach(result => {
+            result.name = name;
+        });
     }
 
     /**

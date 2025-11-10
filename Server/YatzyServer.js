@@ -24,27 +24,14 @@ const game = new Yatzy();
 app.post('/lobby', (req, res) => {
     let name = req.body.Brugernavn;
     req.session.Brugernavn = name;
-    // res.redirect('/lobby');
-});
-//får resultater
-app.get('/lobby', (req, res) => {
-    let name = req.session.Brugernavn;
-    res.render('lobby', { name });
-    game.setName(name);
+    game.setName(name); // opdater navnet i game
+    res.redirect('/lobby'); // 👈 redirect er nødvendigt!
 });
 
 // send player results.
-app.post('/lobby',(req,res)=>{
-    let indsend = game.playerResults;
-    res.render('Lobby', indsend);
+app.get('/lobby',(req,res)=>{
+    res.render('Lobby', {name: game.playerResults[0].name, totalScore: game.getTotal()});
 })
-
-
-
-
-
-
-
 
 
 
