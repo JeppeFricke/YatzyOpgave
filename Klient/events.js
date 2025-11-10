@@ -22,7 +22,7 @@ const labels = [
     "Large straight",
     "Chance",
     "Yatzy"
-]
+];
 
 const terninger = document.querySelectorAll('.terning')
 const turn = document.querySelector('#Turn')
