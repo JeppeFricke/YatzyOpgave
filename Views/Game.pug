@@ -1,0 +1,27 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        script(type="module", src="GUI.js", defer)
+        script(type="module", src="../Server/Logik.js", defer)
+        link(rel="stylesheet", type="text/css", href="styles.css")
+        title Yatzy Game
+    body
+        h1 Spillet er i gang!
+        p Velkommen #{name}
+
+         #Terninger
+            .terning-holder
+                #terning1.terning.terning-1
+                #terning2.terning.terning-1
+                #terning3.terning.terning-1
+                #terning4.terning.terning-1
+                #terning5.terning.terning-1
+            label#Turn Turn: 0
+            button#Roll Roll
+
+        #Resultat
+            label(for="sumbox", id="sum") Sum
+            input#sumbox(type="text", readonly)
+            label(for="totalbox", id="total") Total
+            input#totalbox(type="text", readonly)
