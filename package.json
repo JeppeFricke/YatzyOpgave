@@ -2,9 +2,10 @@
   "name": "dis-projekter",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "Server/Logik.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "mocha"
   },
   "private": true,
   "keywords": [],
@@ -13,5 +14,9 @@
   "devDependencies": {
     "chai": "^6.0.1",
     "mocha": "^11.7.2"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-session": "^1.18.2"
   }
 }
