@@ -1,16 +1,28 @@
 
+export class AppFacade{
+    constructor(url = "") {
+        this.url = url;
+    }
+}
 
-
-
-async function throwDice(url, holds){
-    const response = await fetch(url,{
+async function throwDice(holds){
+    const response = await fetch(this.url + "/game",{
         method: "POST",
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({holds})
     });
-    if (response.status !== 201)
-        throw new Error(response.status);
+    if (!response.ok)
+        throw new Error("Serverfejl" + response.status);
     return await response.json();
 }
+
+async function getState(){
+    const response = await fetch(this.url + "/api/state",{
+    });
+    if (!response.ok)
+        throw new Error("Serverfejl" + response.status);
+
+}
+

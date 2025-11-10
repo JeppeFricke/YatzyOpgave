@@ -35,6 +35,17 @@ app.get('/lobby',(req,res)=>{
     res.render('Lobby', {name: game.playerResults[0].name, totalScore: game.getTotal()});
 })
 
+app.get('/api/state', (req, res) =>{
+    let name = req.session.Brugernavn || null;
+
+    res.json({
+        values: values,
+        throwCount: game.getThrowCount(),
+        results: game.getResults(),
+        sum: game.getSum(),
+        total: game.getTotal()
+    });
+});
 
 app.post('/game',(req,res) => {
     let holds = req.body.holds;
@@ -51,8 +62,9 @@ app.post('/game',(req,res) => {
         results: game.getResults(),
         sum: game.getSum(),
         total: game.getTotal()
-    })
-})
+    });
+});
+
 app.get('/game',(req,res) =>{
     const name = req.session.Brugernavn
     if(!name){
