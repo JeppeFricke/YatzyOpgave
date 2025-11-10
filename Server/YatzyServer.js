@@ -39,17 +39,5 @@ app.post('/lobby',(req,res)=>{
     res.render('Lobby', indsend);
 })
 
-
-
-
-
-
-
-
-
-
-
-
-
 app.listen(port,host, () => console.log('Lytter på port ' + port + ' ...'));
 
