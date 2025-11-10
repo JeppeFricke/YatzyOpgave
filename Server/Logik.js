@@ -22,7 +22,7 @@ export class Yatzy {
 
     /**
      * Returns the total of all point
-     * If the sum is larger than 63 then the bonus will be added
+     * If the sum is larger than 63 then the bonus will be added (50 points)
      */
     getTotal() {
         let sum = 0;

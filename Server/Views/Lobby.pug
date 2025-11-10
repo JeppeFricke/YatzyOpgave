@@ -1,0 +1,23 @@
+doctype html
+html
+    head
+        title Lobby
+        link (rel = "stylesheet" href = stil.css)
+body
+    h1 Lobby
+
+    p Indtast navn
+    input(type="text" name="Brugernavn" placeholder="Skriv navn")
+    button Opret spiller
+
+    h2 Scoreoversigt
+    table(border="1")
+        tr
+            th navn
+            th ID
+            th score
+        each user in users
+            tr
+                td= user.navn
+                td= user.id
+                td= user.score
