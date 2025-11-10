@@ -7,6 +7,9 @@ export class Yatzy {
         this.playerResults = new Array(15).fill({value: 0, setFixed: false});
     }
 
+    /**
+     * Returns the sum of the first 6 results
+     */
     getSum() {
         let sum = 0;
         for (let i = 0; i < 5; i++) {
@@ -17,6 +20,10 @@ export class Yatzy {
         return sum;
     }
 
+    /**
+     * Returns the total of all point
+     * If the sum is larger than 63 then the bonus will be added
+     */
     getTotal() {
         let sum = 0;
         for (const r of this.playerResults) {

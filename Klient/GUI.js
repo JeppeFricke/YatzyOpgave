@@ -3,9 +3,9 @@ import {Yatzy} from "../Server/Logik.js"
 // Lav et nyt spil
 const game = new Yatzy();
 
-//find roll knap
+// Find roll knap
 let hold = new Array(5).fill(false);
-let sum = document.querySelector("#sum")
+
 const labels = [
     '1-s',
     '2-s',
@@ -43,22 +43,22 @@ function opret() {
 // Opretter labels og knapper til resultaterne
 opret();
 
-//når der trykkes på knap -> rul alle 5 terninger
+// Når der trykkes på knap -> rul alle 5 terninger
 roll.addEventListener('click', () => {
 
-    //lige nu ingen hold (false)
+    // Lige nu ingen hold (false)
     game.throwDice(hold)
 
-    //hent værdier fra spillet
+    // Hent værdier fra spillet
     const values = game.getValues();
 
-    //opdater HTML så terninger viser de rigtige sider
+    // Opdater HTML så terninger viser de rigtige sider
     values.forEach((val, i) => {
             const terningeDiv = document.getElementById("terning" + (i + 1));
             terningeDiv.className = "terning terning-" + val;
     });
 
-    // let throwCount = game.getThrowCount();
+    // Let throwCount = game.getThrowCount();
     turn.textContent = 'Turn: ' + game.getThrowCount();
 
     if (game.getThrowCount() === 3) {
@@ -66,11 +66,10 @@ roll.addEventListener('click', () => {
     }
 
     updaterResult()
-
 })
 
 /*
-dette gør at for hver terning tilføjer vi en eventlistener der ændrer
+Dette gør at for hver terning tilføjer vi en eventlistener der ændrer
 hold til den modsatte værdi ved da ! ændrer det til det modsatte.
 classlist.toggle putter en token på hvilket vi kan bruge i css
 * */
@@ -79,11 +78,10 @@ terninger.forEach((t, i) => {
         hold[i] = !hold[i];
         t.classList.toggle('held')
     })
-
 })
 
 
-//----------------dette er anden div----------------
+//---------------- Dette er anden div ----------------
 function updaterResult() {
     const resultButton = divResult.querySelectorAll(".result");
 
@@ -103,7 +101,10 @@ function updaterResult() {
                     r.disabled = true;
                 }
             });
-            reset();
+            hold.fill(false);
+            roll.disabled = false;
+            game.resetThrowCount();
+            turn.textContent = 'Turn: ' + game.getThrowCount();
         });
     });
 
@@ -120,13 +121,6 @@ function updaterResult() {
             btn.disabled = false;
         }
     });
-}
-
-function reset() {// reset runde
-    hold.fill(false);
-    roll.disabled = false;
-    game.resetThrowCount();
-    turn.textContent = 'Turn: ' + game.getThrowCount();
 }
 
 
