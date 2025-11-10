@@ -3,7 +3,6 @@ body{
     color-mix(in srgb, hotpink 50%, yellow 50%),
     color-mix(in srgb, cyan 40%, magenta 60%));
 }
-
 .terning{
     width: 64px;
     height: 64px;
@@ -26,8 +25,6 @@ body{
     width: 100px;
     height: 50px;
     margin-left: 230px;
-
-
 }
 .label{
     display: inline-block;
@@ -43,7 +40,6 @@ body{
     /*bruger position relative for at kunne skubbe .result rundt og sammentidig kan vi bruge den
     som pejlemærke til andet som bruger position relative.*/
 }
-
 .locked{
     border: 5px solid lightskyblue;
     background: grey;
@@ -59,7 +55,6 @@ body{
     left:300px;
     width:50px;
 }
-
 #total{
     position: absolute;
     top:675px;
