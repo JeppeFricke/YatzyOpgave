@@ -1,4 +1,7 @@
 import {Yatzy} from "../Server/Logik.js"
+import {AppFacade} from "./Facade.js";
+
+const app = new AppFacade();
 
 // Lav et nyt spil
 // const game = new Yatzy();
@@ -44,29 +47,29 @@ function opret() {
 opret();
 
 // Når der trykkes på knap -> rul alle 5 terninger
-roll.addEventListener('click', () => {
+roll.addEventListener('click', async () => {
+ try {
+     let data = await app.throwDice(hold);
 
-    // Lige nu ingen hold (false)
-    game.throwDice(hold)
+     // Opdater HTML så terninger viser de rigtige sider
+     data.values.forEach((val, i) => {
+         const terningeDiv = document.getElementById("terning" + (i + 1));
+         terningeDiv.className = "terning terning-" + val;
+     });
 
-    // Hent værdier fra spillet
-    const values = game.getValues();
+     // Let throwCount = game.getThrowCount();
+     turn.textContent = 'Turn: ' + game.getThrowCount();
 
-    // Opdater HTML så terninger viser de rigtige sider
-    values.forEach((val, i) => {
-            const terningeDiv = document.getElementById("terning" + (i + 1));
-            terningeDiv.className = "terning terning-" + val;
-    });
+     if (game.getThrowCount() === 3) {
+         roll.disabled = true;
+     }
 
-    // Let throwCount = game.getThrowCount();
-    turn.textContent = 'Turn: ' + game.getThrowCount();
-
-    if (game.getThrowCount() === 3) {
-        roll.disabled = true;
-    }
-
-    updaterResult()
-})
+     updaterResult()
+ } catch (err){
+     console.error("Fejl: ", err);
+     alert("Nogik gik galt: " + err.message);
+ }
+});
 
 /*
 Dette gør at for hver terning tilføjer vi en eventlistener der ændrer
@@ -82,6 +85,7 @@ terninger.forEach((t, i) => {
 
 
 //---------------- Dette er anden div ----------------
+//UpdaterResult skal nok tilpasses lidt
 function updaterResult() {
     const resultButton = divResult.querySelectorAll(".result");
 
