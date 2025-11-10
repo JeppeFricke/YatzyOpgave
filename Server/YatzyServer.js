@@ -9,7 +9,7 @@ const app = express();
 
 const host = 'localhost';
 const port = 8000;
-//http://localhost:8000/lobbyx
+//http://localhost:8000/lobby
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
