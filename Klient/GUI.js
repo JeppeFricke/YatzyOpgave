@@ -2,7 +2,6 @@ import {AppFacade} from "./Facade.js";
 
 const app = new AppFacade();
 
-// Find roll knap
 let hold = new Array(5).fill(false);
 
 const labels = [
@@ -51,9 +50,11 @@ roll.addEventListener('click', async () => {
 
      // Opdater HTML så terninger viser de rigtige sider
      data.values.forEach((val, i) => {
-         console.log(val);
          const terningeDiv = document.getElementById("terning" + (i + 1));
-         terningeDiv.className = "terning terning-" + val;
+         if (hold[i]) {
+             terningeDiv.classList.add('held');
+         }else
+             terningeDiv.className = "terning terning-" + val;
      });
 
      // Let throwCount = game.getThrowCount();
@@ -75,8 +76,10 @@ classlist.toggle putter en token på hvilket vi kan bruge i css
 * */
 terninger.forEach((t, i) => {
     t.addEventListener('click', () => {
-        hold[i] = !hold[i];
-        t.classList.toggle('held')
+        if (!hold[i]) {                // kun hvis den ikke er låst
+            hold[i] = true;
+            t.classList.add('held');     // CSS markerer den som låst
+        }
     })
 })
 
@@ -86,7 +89,7 @@ terninger.forEach((t, i) => {
 async function updaterResult() {
     const resultButton = divResult.querySelectorAll(".result");
 
-    const [results, total, sum, throwCount, resetThrowCount]
+    const [results, total, sum, throwCount]
         = await Promise.all([
         app.getResult(),
         app.getTotal(),
