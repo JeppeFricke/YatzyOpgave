@@ -14,10 +14,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 app.set("views", path.join(__dirname, "../views"));
 app.set('view engine', 'pug');
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, '../Views')));
-app.use(express.static(path.join(__dirname, '../klient')));
+app.use(express.static(path.join(__dirname, '../Klient')));
 app.use(express.static(path.join(__dirname, '../Server')));
 app.use(express.static(__dirname + '/filer'));
 app.use(sessions({ secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false}));
@@ -45,8 +46,8 @@ app.get('/api/state', (req, res) =>{
         throwCount: game.getThrowCount(),
         results: game.getResults(),
         sum: game.getSum(),
-        total: game.getTotal()
-
+        total: game.getTotal(),
+        opdPlayer: game.opdPlayerResult(i)
     });
 });
 
@@ -75,7 +76,6 @@ app.get('/game',(req,res) =>{
     }
     res.render('Game',{name})
 })
-
 
 
 app.listen(port,host, () => console.log('Lytter på port ' + port + ' ...'));

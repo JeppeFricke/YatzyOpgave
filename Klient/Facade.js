@@ -77,6 +77,18 @@ export class AppFacade{
         return data.value;
     }
 
+    async opdPlayerResult(i){
+        const response = await fetch(this.url + "/api/state",{
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({i})
+        });
+        if (!response.ok)
+            throw new Error("Serverfejl" + response.status);
+    }
+
 }
 
 
