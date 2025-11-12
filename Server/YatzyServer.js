@@ -51,14 +51,13 @@ app.get('/api/state', (req, res) =>{
 });
 
 app.post('/game',(req,res) => {
-
    const holds = req.body.holds;
 
     if (holds.length !== 5){
         return res.status(400).send("holds skal have 5 booleans")
     }
 
-    let values = game.throwDice(holds);
+    const values = game.throwDice(holds);
 
     res.json({
         values,
@@ -97,7 +96,7 @@ app.post('/api/reset-throw',(req,res)=>{
         throwCount: game.getThrowCount(),
     });
 });
-
+//muligvis skrive en metode ligesom reset throw med holds
 
 app.listen(port,host, () => console.log('Lytter på port ' + port + ' ...'));
 
