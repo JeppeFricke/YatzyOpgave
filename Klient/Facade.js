@@ -66,19 +66,14 @@ export class AppFacade{
     }
 
     async getValue(){
-        const response = await fetch(this.url + "/api/state",{
-            method: "GET",
-
-        });
-        if (!response.ok)
-            throw new Error("Serverfejl" + response.status);
-
-        const data = await response.json();   // <- parse JSON
-        return data.value;
+        const response = await fetch(this.url + "/api/state");
+        if (!response.ok) throw new Error("Serverfejl" + response.status);
+        const data = await response.json();
+        return data.values;
     }
 
     async opdPlayerResult(i){
-        const response = await fetch(this.url + "/game",{
+        const response = await fetch(this.url + "/api/result",{
             method: "POST",
             headers: {
                 'Content-Type': 'application/json'
@@ -87,18 +82,13 @@ export class AppFacade{
         });
         if (!response.ok)
             throw new Error("Serverfejl" + response.status);
+        return await response.json();
     }
 
     async resetThrowCount(){
-        const response = await fetch(this.url + "/game",{
-            method: "POST",
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({})
-        });
-        if (!response.ok)
-            throw new Error("Serverfejl" + response.status);
+        const response = await fetch(this.url, {method: "POST"});
+        if(!response.ok) throw new Error("Serverfejl" + response.status);
+        return await response.json();
     }
 
 }

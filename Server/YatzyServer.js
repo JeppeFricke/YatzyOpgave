@@ -58,16 +58,13 @@ app.post('/game',(req,res) => {
     }
 
     let values = game.throwDice(holds);
-    game.opdPlayerResult(req.body.index);
-    game.resetThrowCount();
 
     res.json({
-        values: values,
+        values,
         throwCount: game.getThrowCount(),
         results: game.getResults(),
         sum: game.getSum(),
         total: game.getTotal(),
-        opdPlayerResults: game.playerResults
     });
 });
 
@@ -78,6 +75,27 @@ app.get('/game',(req,res) =>{
     }
     res.render('Game',{name})
 })
+
+app.post('/api/result',(req,res)=>{
+    const { index } = req.body;
+
+    game.opdPlayerResult(index);
+
+    res.json({
+        values: game.getValues(),
+        throwCount: game.getThrowCount(),
+        results: game.getResults(),
+        sum: game.getSum(),
+        total: game.getTotal(),
+    });
+});
+
+app.post('/api/reset-throw',(req,res)=>{
+    game.resetThrowCount();
+    res.json({
+        throwCount: game.getThrowCount(),
+    });
+});
 
 
 app.listen(port,host, () => console.log('Lytter på port ' + port + ' ...'));
