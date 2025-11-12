@@ -86,7 +86,7 @@ export class AppFacade{
     }
 
     async resetThrowCount(){
-        const response = await fetch(this.url, {method: "POST"});
+        const response = await fetch(this.url + "/api/reset-throw", {method: "POST"});
         if(!response.ok) throw new Error("Serverfejl" + response.status);
         return await response.json();
     }
