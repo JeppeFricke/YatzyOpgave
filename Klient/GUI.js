@@ -62,11 +62,12 @@ roll.addEventListener('click', async () => {
      });
 
      // Let throwCount = game.getThrowCount();
-     turn.textContent = 'Turn: ' + app.getThrowcount;
+     const throwCount = await app.getThrowcount();
+     turn.textContent = 'Turn: ' + throwCount;
 
      roll.disabled = app.getThrowcount >= 3;
 
-     updaterResult(data)
+     await updaterResult(data)
  } catch (err){
      console.error("Fejl: ", err);
      alert("Nogik gik galt: " + err.message);
@@ -88,14 +89,14 @@ terninger.forEach((t, i) => {
 
 //---------------- Dette er anden div ----------------
 //UpdaterResult skal nok tilpasses lidt
-function updaterResult() {
+async function updaterResult() {
     const resultButton = divResult.querySelectorAll(".result");
 
     resultButton.forEach((btn, i) => {
         btn.addEventListener('click', () => {
             if (btn.disabled) return;
 
-            game.opdPlayerResult(i);
+            app.opdPlayerResult(i);
 
             // Lås valgt knap permanent
             btn.disabled = true;
@@ -115,15 +116,17 @@ function updaterResult() {
     });
 
     // Sætter resultatet ind på div. pladser
-    const results = String(app.getResult);
+    const results = await app.getResult;
+    const sum = await app.getSum();
+    const total = await app.getTotal();
     const totalBox = document.querySelector('#totalbox');
     const sumBox = document.querySelector('#sumbox');
 
     resultButton.forEach((btn, i) => {
         if (!btn.classList.contains('locked')) {
             btn.textContent = String(results[i]);
-            totalBox.value = String(app.getTotal)
-            sumBox.value = String(app.getSum);
+            totalBox.value = total;
+            sumBox.value = sum;
             btn.disabled = false;
         }
     });
