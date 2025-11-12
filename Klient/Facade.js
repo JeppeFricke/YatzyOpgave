@@ -89,6 +89,18 @@ export class AppFacade{
             throw new Error("Serverfejl" + response.status);
     }
 
+    async resetThrowCount(){
+        const response = await fetch(this.url + "/game",{
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({})
+        });
+        if (!response.ok)
+            throw new Error("Serverfejl" + response.status);
+    }
+
 }
 
 

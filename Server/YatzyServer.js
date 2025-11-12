@@ -59,6 +59,7 @@ app.post('/game',(req,res) => {
 
     let values = game.throwDice(holds);
     game.opdPlayerResult(req.body.index);
+    game.resetThrowCount();
 
     res.json({
         values: values,

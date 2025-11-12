@@ -86,12 +86,13 @@ terninger.forEach((t, i) => {
 async function updaterResult() {
     const resultButton = divResult.querySelectorAll(".result");
 
-    const [results, total, sum, throwCount]
+    const [results, total, sum, throwCount, resetThrowCount]
         = await Promise.all([
         app.getResult(),
         app.getTotal(),
         app.getSum(),
         app.getThrowcount(),
+        app.resetThrowCount()
     ]);
 
     resultButton.forEach((btn, i) => {
@@ -112,8 +113,9 @@ async function updaterResult() {
             });
             hold.fill(false);
             roll.disabled = false;
-            // game.resetThrowCount();
-            turn.textContent = 'Turn: ' + app.getThrowcount;
+            resetThrowCount();
+
+            turn.textContent = 'Turn: ' + throwCount;
         });
     });
 
