@@ -33,8 +33,6 @@ const turn = document.querySelector('#Turn')
 let roll = document.querySelector('#Roll');
 const divResult = document.querySelector('#Resultat')
 
-let data = app.throwDice(hold);
-
 function opret() {
     for (let i = 0; i < labels.length; i++) {
         divResult.innerHTML +=
@@ -54,6 +52,9 @@ document.addEventListener("DOMContentLoaded", () => {
 // Når der trykkes på knap -> rul alle 5 terninger
 roll.addEventListener('click', async () => {
  try {
+
+     let data = app.throwDice(hold);
+
      // Opdater HTML så terninger viser de rigtige sider
      data.values.forEach((val, i) => {
          const terningeDiv = document.getElementById("terning" + (i + 1));
@@ -87,7 +88,7 @@ terninger.forEach((t, i) => {
 
 //---------------- Dette er anden div ----------------
 //UpdaterResult skal nok tilpasses lidt
-function updaterResult() {
+async function updaterResult() {
     const resultButton = divResult.querySelectorAll(".result");
 
     resultButton.forEach((btn, i) => {
