@@ -2,11 +2,6 @@ import {AppFacade} from "./Facade.js";
 
 const app = new AppFacade();
 
-console.log("GUI.js loaded");
-
-// Lav et nyt spil
-// const game = new Yatzy();
-
 // Find roll knap
 let hold = new Array(5).fill(false);
 
@@ -103,7 +98,7 @@ async function updaterResult() {
         btn.addEventListener('click', () => {
             if (btn.disabled) return;
 
-            game.opdPlayerResult(i);
+            app.opdPlayerResult(i);
 
             // Lås valgt knap permanent
             btn.disabled = true;
@@ -129,8 +124,8 @@ async function updaterResult() {
     resultButton.forEach((btn, i) => {
         if (!btn.classList.contains('locked')) {
             btn.textContent = String(results[i]);
-            totalBox.value = String(app.getTotal)
-            sumBox.value = String(app.getSum);
+            totalBox.value = String(total)
+            sumBox.value = String(sum);
             btn.disabled = false;
         }
     });

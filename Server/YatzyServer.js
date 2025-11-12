@@ -58,13 +58,15 @@ app.post('/game',(req,res) => {
     }
 
     let values = game.throwDice(holds);
+    game.opdPlayerResult(req.body.index);
 
     res.json({
         values: values,
         throwCount: game.getThrowCount(),
         results: game.getResults(),
         sum: game.getSum(),
-        total: game.getTotal()
+        total: game.getTotal(),
+        opdPlayerResults: game.playerResults
     });
 });
 

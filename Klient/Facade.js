@@ -83,7 +83,7 @@ export class AppFacade{
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({i})
+            body: JSON.stringify({index: i})
         });
         if (!response.ok)
             throw new Error("Serverfejl" + response.status);
