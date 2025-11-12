@@ -1,0 +1,5 @@
+body{
+    background: linear-gradient(135deg,
+    color-mix(in srgb, hotpink 50%, yellow 50%),
+    color-mix(in srgb, cyan 40%, magenta 60%));
+}
