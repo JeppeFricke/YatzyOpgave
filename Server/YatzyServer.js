@@ -39,7 +39,8 @@ app.get('/api/state', (req, res) =>{
     let name = req.session.Brugernavn || null;
 
     res.json({
-        values: values,
+        player: {name},
+        values: game.getValues(),
         throwCount: game.getThrowCount(),
         results: game.getResults(),
         sum: game.getSum(),
