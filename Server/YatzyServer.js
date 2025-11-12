@@ -47,7 +47,7 @@ app.get('/api/state', (req, res) =>{
         results: game.getResults(),
         sum: game.getSum(),
         total: game.getTotal(),
-        opdPlayer: game.opdPlayerResult(i)
+        opdPlayer: game.playerResults.map((player,idx) => game.opdPlayerResult(idx))
     });
 });
 
