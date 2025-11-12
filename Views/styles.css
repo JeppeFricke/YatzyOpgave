@@ -46,23 +46,23 @@ body{
 }
 #sum{
     position:absolute;
-    top:250px;
+    top:445px;
     left:250px;
 }
 #sumbox{
     position: absolute;
-    top:250px;
+    top:445px;
     left:300px;
     width:50px;
 }
 #total{
     position: absolute;
-    top:675px;
+    top:780px;
     left:250px;
 }
 #totalbox{
      position: absolute;
-     top:675px;
+     top:780px;
      left:300px;
      width:50px;
  }

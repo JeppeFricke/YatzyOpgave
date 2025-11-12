@@ -1,7 +1,8 @@
-import {Yatzy} from "../Server/Logik.js"
 import {AppFacade} from "./Facade.js";
 
 const app = new AppFacade();
+
+console.log("GUI.js loaded");
 
 // Lav et nyt spil
 // const game = new Yatzy();
@@ -44,7 +45,9 @@ function opret() {
 }
 
 // Opretter labels og knapper til resultaterne
-opret();
+document.addEventListener("DOMContentLoaded", () => {
+    opret();
+});
 
 // Når der trykkes på knap -> rul alle 5 terninger
 roll.addEventListener('click', async () => {
