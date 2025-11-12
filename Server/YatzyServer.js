@@ -64,6 +64,7 @@ app.post('/game',(req,res) => {
         results: game.getResults(),
         sum: game.getSum(),
         total: game.getTotal()
+
     });
 });
 
