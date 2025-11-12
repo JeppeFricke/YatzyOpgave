@@ -91,8 +91,7 @@ async function updaterResult() {
         app.getResult(),
         app.getTotal(),
         app.getSum(),
-        app.getThrowcount(),
-        app.resetThrowCount()
+        app.getThrowcount()
     ]);
 
     resultButton.forEach((btn, i) => {
