@@ -78,7 +78,7 @@ export class AppFacade{
     }
 
     async opdPlayerResult(i){
-        const response = await fetch(this.url + "/api/state",{
+        const response = await fetch(this.url + "/game",{
             method: "POST",
             headers: {
                 'Content-Type': 'application/json'
