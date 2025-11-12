@@ -4,7 +4,6 @@ import path from 'path';
 import {Yatzy} from "./Logik.js";
 import { fileURLToPath } from 'url';
 
-
 const app = express();
 
 const host = 'localhost';
@@ -17,9 +16,11 @@ app.set("views", path.join(__dirname, "../views"));
 app.set('view engine', 'pug');
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, '../views')));
+app.use(express.static(path.join(__dirname, '../Views')));
+app.use(express.static(path.join(__dirname, '../Klient')));
+app.use(express.static(path.join(__dirname, '../Server')));
 app.use(express.static(__dirname + '/filer'));
-app.use(sessions({ secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false }));
+app.use(sessions({ secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false}));
 
 const game = new Yatzy();
 
