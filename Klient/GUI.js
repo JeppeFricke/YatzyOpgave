@@ -33,6 +33,8 @@ const turn = document.querySelector('#Turn')
 let roll = document.querySelector('#Roll');
 const divResult = document.querySelector('#Resultat')
 
+let data = app.throwDice(hold);
+
 function opret() {
     for (let i = 0; i < labels.length; i++) {
         divResult.innerHTML +=
@@ -52,8 +54,6 @@ document.addEventListener("DOMContentLoaded", () => {
 // Når der trykkes på knap -> rul alle 5 terninger
 roll.addEventListener('click', async () => {
  try {
-     let data = await app.throwDice(hold);
-
      // Opdater HTML så terninger viser de rigtige sider
      data.values.forEach((val, i) => {
          const terningeDiv = document.getElementById("terning" + (i + 1));
@@ -61,9 +61,9 @@ roll.addEventListener('click', async () => {
      });
 
      // Let throwCount = game.getThrowCount();
-     turn.textContent = 'Turn: ' + game.getThrowCount();
+     turn.textContent = 'Turn: ' + data.getThrowcount;
 
-     roll.disabled = data.throwCount >= 3;
+     roll.disabled = data.getThrowcount >= 3;
 
      updaterResult(data)
  } catch (err){
@@ -108,21 +108,21 @@ function updaterResult() {
             });
             hold.fill(false);
             roll.disabled = false;
-            game.resetThrowCount();
-            turn.textContent = 'Turn: ' + game.getThrowCount();
+            // game.resetThrowCount();
+            turn.textContent = 'Turn: ' + data.getThrowcount;
         });
     });
 
     // Sætter resultatet ind på div. pladser
-    const results = game.getResults();
+    const results = String(data.getResult);
     const totalBox = document.querySelector('#totalbox');
     const sumBox = document.querySelector('#sumbox');
 
     resultButton.forEach((btn, i) => {
         if (!btn.classList.contains('locked')) {
             btn.textContent = String(results[i]);
-            totalBox.value = String(game.getTotal())
-            sumBox.value = String(game.getSum());
+            totalBox.value = String(data.getTotal)
+            sumBox.value = String(data.getSum);
             btn.disabled = false;
         }
     });
