@@ -112,7 +112,7 @@ async function updaterResult() {
             });
             hold.fill(false);
             roll.disabled = false;
-            resetThrowCount;
+            app.resetThrowCount();
 
             turn.textContent = 'Turn: ' + throwCount;
         });
