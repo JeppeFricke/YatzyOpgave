@@ -29,11 +29,9 @@ const labels = [
 ];
 
 const terninger = document.querySelectorAll('.terning')
-const turn = document.querySelector('#Turn')
-let roll = document.querySelector('#Roll');
-const divResult = document.querySelector('#Resultat')
-
-let data = app.throwDice(hold);
+const turn = document.getElementById('Turn')
+let roll = document.getElementById('Roll');
+const divResult = document.getElementById('Resultat')
 
 function opret() {
     for (let i = 0; i < labels.length; i++) {
@@ -54,16 +52,19 @@ document.addEventListener("DOMContentLoaded", () => {
 // Når der trykkes på knap -> rul alle 5 terninger
 roll.addEventListener('click', async () => {
  try {
+     let data = await app.throwDice(hold);
+
      // Opdater HTML så terninger viser de rigtige sider
      data.values.forEach((val, i) => {
+         console.log(val);
          const terningeDiv = document.getElementById("terning" + (i + 1));
          terningeDiv.className = "terning terning-" + val;
      });
 
      // Let throwCount = game.getThrowCount();
-     turn.textContent = 'Turn: ' + data.getThrowcount;
+     turn.textContent = 'Turn: ' + app.getThrowcount;
 
-     roll.disabled = data.getThrowcount >= 3;
+     roll.disabled = app.getThrowcount >= 3;
 
      updaterResult(data)
  } catch (err){
@@ -109,20 +110,20 @@ function updaterResult() {
             hold.fill(false);
             roll.disabled = false;
             // game.resetThrowCount();
-            turn.textContent = 'Turn: ' + data.getThrowcount;
+            turn.textContent = 'Turn: ' + app.getThrowcount;
         });
     });
 
     // Sætter resultatet ind på div. pladser
-    const results = String(data.getResult);
+    const results = String(app.getResult);
     const totalBox = document.querySelector('#totalbox');
     const sumBox = document.querySelector('#sumbox');
 
     resultButton.forEach((btn, i) => {
         if (!btn.classList.contains('locked')) {
             btn.textContent = String(results[i]);
-            totalBox.value = String(data.getTotal)
-            sumBox.value = String(data.getSum);
+            totalBox.value = String(app.getTotal)
+            sumBox.value = String(app.getSum);
             btn.disabled = false;
         }
     });
