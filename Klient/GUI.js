@@ -63,11 +63,9 @@ roll.addEventListener('click', async () => {
      // Let throwCount = game.getThrowCount();
      turn.textContent = 'Turn: ' + game.getThrowCount();
 
-     if (game.getThrowCount() === 3) {
-         roll.disabled = true;
-     }
+     roll.disabled = data.throwCount >= 3;
 
-     updaterResult()
+     updaterResult(data)
  } catch (err){
      console.error("Fejl: ", err);
      alert("Nogik gik galt: " + err.message);
