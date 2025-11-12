@@ -62,11 +62,11 @@ roll.addEventListener('click', async () => {
      });
 
      // Let throwCount = game.getThrowCount();
-     turn.textContent = 'Turn: ' + app.getThrowcount;
+     const throwCount = await app.getThrowcount();
+     turn.textContent = 'Turn: ' + throwCount;
+     roll.disabled = throwCount >= 3;
 
-     roll.disabled = app.getThrowcount >= 3;
-
-     updaterResult(data)
+     await updaterResult()
  } catch (err){
      console.error("Fejl: ", err);
      alert("Nogik gik galt: " + err.message);
@@ -88,8 +88,16 @@ terninger.forEach((t, i) => {
 
 //---------------- Dette er anden div ----------------
 //UpdaterResult skal nok tilpasses lidt
-function updaterResult() {
+async function updaterResult() {
     const resultButton = divResult.querySelectorAll(".result");
+
+    const [results, total, sum, throwCount]
+        = await Promise.all([
+        app.getResult(),
+        app.getTotal(),
+        app.getSum(),
+        app.getThrowcount(),
+    ]);
 
     resultButton.forEach((btn, i) => {
         btn.addEventListener('click', () => {
@@ -115,7 +123,6 @@ function updaterResult() {
     });
 
     // Sætter resultatet ind på div. pladser
-    const results = String(app.getResult);
     const totalBox = document.querySelector('#totalbox');
     const sumBox = document.querySelector('#sumbox');
 
