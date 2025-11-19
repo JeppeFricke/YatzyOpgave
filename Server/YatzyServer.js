@@ -38,6 +38,7 @@ app.post('/lobby', (req, res) => {
    let player = new Player(name,gameid)
     players.set(gameid,player)
     gameid++;
+    req.session.gameid = gameid;
     res.redirect('/lobby');
 });
 

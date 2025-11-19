@@ -7,7 +7,6 @@ export class Player{
         this._name = name;
         this._gameid = gameid;
         this.game = new Yatzy();
-        this.holds = [false,false,false,false,false];
     }
 
 

@@ -5,6 +5,7 @@ export class Yatzy {
         this.throwCount = 0;
         this.results = [15];
         this.playerResults = new Array(15).fill({name: name, value: 0, setFixed: false});
+        this.holds = [false,false,false,false,false];
     }
 
     setName(name) {
