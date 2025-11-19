@@ -7,8 +7,10 @@ export class Yatzy {
         this.playerResults = new Array(15).fill({name: "", value: 0, setFixed: false});
     }
 
-    setName(name){
-        this.playerResults.forEach(r => {r.name = name;});
+    setName(name) {
+        this.playerResults.forEach(r => {
+            r.name = name;
+        });
     }
 
     /**
@@ -17,7 +19,7 @@ export class Yatzy {
     getSum() {
         let sum = 0;
         for (let i = 0; i < 5; i++) {
-            if(this.playerResults[i].setFixed){
+            if (this.playerResults[i].setFixed) {
                 sum += this.playerResults[i].value;
             }
         }
@@ -99,7 +101,7 @@ export class Yatzy {
         return this.results;
     }
 
-    opdPlayerResult(i){//resultater skal opdateres somehow
+    opdPlayerResult(i) {//resultater skal opdateres somehow
         this.playerResults[i] = {value: this.results[i], setFixed: true};
     }
 
@@ -255,7 +257,7 @@ export class Yatzy {
         let frequencyArray = this.frequency();
         let largeStraight = [0, 0, 1, 1, 1, 1, 1];
 
-        return this.arraysEqual(frequencyArray,largeStraight) ? 20 : 0;
+        return this.arraysEqual(frequencyArray, largeStraight) ? 20 : 0;
     }
 
     arraysEqual(a, b) {

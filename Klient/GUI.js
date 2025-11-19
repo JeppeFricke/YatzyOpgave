@@ -45,28 +45,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Når der trykkes på knap -> rul alle 5 terninger
 roll.addEventListener('click', async () => {
- try {
-     let data = await app.throwDice(hold);
+    try {
+        let data = await app.throwDice(hold);
 
-     // Opdater HTML så terninger viser de rigtige sider
-     data.values.forEach((val, i) => {
-         const terningeDiv = document.getElementById("terning" + (i + 1));
-         if (hold[i]) {
-             terningeDiv.classList.add('held');
-         }else
-             terningeDiv.className = "terning terning-" + val;
-     });
+        // Opdater HTML så terninger viser de rigtige sider
+        data.values.forEach((val, i) => {
+            const terningeDiv = document.getElementById("terning" + (i + 1));
+            if (hold[i]) {
+                terningeDiv.classList.add('held');
+            } else
+                terningeDiv.className = "terning terning-" + val;
+        });
 
-     // Let throwCount = game.getThrowCount();
-     const throwCount = await app.getThrowcount();
-     turn.textContent = 'Turn: ' + throwCount;
-     roll.disabled = throwCount >= 3;
+        // Let throwCount = game.getThrowCount();
+        const throwCount = await app.getThrowcount();
+        turn.textContent = 'Turn: ' + throwCount;
+        roll.disabled = throwCount >= 3;
 
-     await updaterResult()
- } catch (err){
-     console.error("Fejl: ", err);
-     alert("Nogik gik galt: " + err.message);
- }
+        await updaterResult()
+    } catch (err) {
+        console.error("Fejl: ", err);
+        alert("Nogik gik galt: " + err.message);
+    }
 });
 
 /*
@@ -85,7 +85,6 @@ terninger.forEach((t, i) => {
 
 
 //---------------- Dette er anden div ----------------
-//UpdaterResult skal nok tilpasses lidt
 async function updaterResult() {
     const resultButton = divResult.querySelectorAll(".result");
 

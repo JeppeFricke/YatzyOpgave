@@ -2,7 +2,7 @@ import express from 'express';
 import sessions from 'express-session';
 import path from 'path';
 import {Yatzy} from "./Logik.js";
-import { fileURLToPath } from 'url';
+import {fileURLToPath} from 'url';
 
 const app = express();
 
@@ -16,12 +16,12 @@ app.set("views", path.join(__dirname, "../views"));
 app.set('view engine', 'pug');
 
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({extended: true}));
 app.use(express.static(path.join(__dirname, '../Views')));
 app.use(express.static(path.join(__dirname, '../Klient')));
 app.use(express.static(path.join(__dirname, '../Server')));
 app.use(express.static(__dirname + '/filer'));
-app.use(sessions({ secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false}));
+app.use(sessions({secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false}));
 
 const game = new Yatzy();
 
@@ -33,11 +33,11 @@ app.post('/lobby', (req, res) => {
 });
 
 // send player results.
-app.get('/lobby',(req,res)=>{
+app.get('/lobby', (req, res) => {
     res.render('Lobby', {name: game.playerResults[0].name, totalScore: game.getTotal()});
 })
 
-app.get('/api/state', (req, res) =>{
+app.get('/api/state', (req, res) => {
     let name = req.session.Brugernavn || null;
 
     res.json({
@@ -50,10 +50,10 @@ app.get('/api/state', (req, res) =>{
     });
 });
 
-app.post('/game',(req,res) => {
-   const holds = req.body.holds;
+app.post('/game', (req, res) => {
+    const holds = req.body.holds;
 
-    if (holds.length !== 5){
+    if (holds.length !== 5) {
         return res.status(400).send("holds skal have 5 booleans")
     }
 
@@ -68,16 +68,16 @@ app.post('/game',(req,res) => {
     });
 });
 
-app.get('/game',(req,res) =>{
+app.get('/game', (req, res) => {
     const name = req.session.Brugernavn
-    if(!name){
+    if (!name) {
         return res.redirect('/lobby')
     }
-    res.render('Game',{name})
+    res.render('Game', {name})
 })
 
-app.post('/api/result',(req,res)=>{
-    const { index } = req.body;
+app.post('/api/result', (req, res) => {
+    const {index} = req.body;
 
     game.opdPlayerResult(index);
 
@@ -90,7 +90,7 @@ app.post('/api/result',(req,res)=>{
     });
 });
 
-app.post('/api/reset-throw',(req,res)=>{
+app.post('/api/reset-throw', (req, res) => {
     game.resetThrowCount();
     res.json({
         throwCount: game.getThrowCount(),
@@ -98,5 +98,5 @@ app.post('/api/reset-throw',(req,res)=>{
 });
 //muligvis skrive en metode ligesom reset throw med holds
 
-app.listen(port,host, () => console.log('Lytter på port ' + port + ' ...'));
+app.listen(port, host, () => console.log('Lytter på port ' + port + ' ...'));
 
