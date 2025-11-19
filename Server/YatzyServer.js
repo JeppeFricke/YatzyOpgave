@@ -25,18 +25,24 @@ app.use(express.static(__dirname + '/filer'));
 app.use(sessions({secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false}));
 
 //muligvis unødvendig ---------------
-let gameid = 0; // opdateret inde i player
-// let player = null;
+let nextId = 1; // opdateret inde i player
 const players = new Map();
 //----------------------------------
-// const game = new Yatzy();
+
+function getCurrentPlayer(req) {
+    const playerId = req.session.playerId;
+    if (!playerId) return null;
+    return players.get(playerId) || null;
+}
 
 app.post('/lobby', (req, res) => {
     let name = req.body.Brugernavn;
     req.session.Brugernavn = name;
+    //Let gameId
    let player = new Player(name,gameid)
-    players.set(gameid,player)
+    players.set(name,player.playerid)
     res.redirect('/lobby');
+   //id = req.session.playerId
 });
 
 // send player results.
