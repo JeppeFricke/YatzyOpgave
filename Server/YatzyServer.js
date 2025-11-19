@@ -56,7 +56,6 @@ app.get('/lobby', (req, res) => {
 })
 
 app.get('/api/state', (req, res) => {
-
     //burde gerne få fat i den specifikke spiller ved at bruge gameid
     const g = getCurrentPlayer(req)
     // let name = req.session.Brugernavn || null;
