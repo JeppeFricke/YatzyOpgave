@@ -16,21 +16,24 @@ html
         link(rel="stylesheet" href="/stil.css")
 
 body
-    h1 Yatzy Lobby
+    div(class="layout")
+        // Gør så scoreliste og oprettelse er delt op i 2 kollonner
+        div(class="layout-left")
+            h1 Yatzy Lobby
 
-    p
-        | Indtast navn
-        form(action="/lobby", method="POST")
-            input(type="text" name="Brugernavn" placeholder="Skriv navn")
-            button(type="submit") Opret spiller
+            p Indtast navn
+            form(action="/lobby", method="POST")
+                input(class="input-create" type="text" name="Brugernavn" placeholder="Skriv navn")
+                button(class="button-create" type="submit") Opret spiller
 
-    h2 Scoreoversigt
-        table(border="1")
-            tr
-                th Name
-                th Score
-            tr
-                td= name
-                td= totalScore
+            button(class="button-startGame" onclick = "startGame()") Start game
 
-    button(onclick = "startGame()") Start game
+        div(class="layout-right")
+            h2 Scoreoversigt
+            table(class="score-table")
+                tr
+                    th Name
+                    th Highscore
+                tr
+                    td= name
+                    td= totalScore
