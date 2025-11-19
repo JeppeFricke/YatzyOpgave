@@ -8,11 +8,11 @@ export class Yatzy {
         this.holds = [false,false,false,false,false];
     }
 
-    setName(name) {
-        this.playerResults.forEach(r => {
-            r.name = name;
-        });
-    }
+    // setName(name) {
+    //     this.playerResults.forEach(r => {
+    //         r.name = name;
+    //     });
+    // }
 
     /**
      * Returns the sum of the first 6 results
@@ -67,9 +67,9 @@ export class Yatzy {
      * Rolls the 5 dice. Only roll dice that are not hold. Pre: holds contain 5
      * boolean values.
      */
-    throwDice(holds) {
-        for (let i = 0; i < holds.length; i++) {
-            if (!holds[i]) {
+    throwDice() {
+        for (let i = 0; i < this.holds.length; i++) {
+            if (!this.holds[i]) {
                 this.values[i] = Math.floor(Math.random() * 6) + 1;
             }
         }

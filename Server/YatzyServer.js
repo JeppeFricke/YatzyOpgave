@@ -42,6 +42,11 @@ app.post('/lobby', (req, res) => {
     res.redirect('/lobby');
 });
 
+function getCurrentPlayer(req){
+    const playerid = req.session.gameid;
+    if(!playerid) return null;
+    return players.get(playerid) || null;
+}
 // send player results.
 
 app.get('/lobby', (req, res) => {
@@ -53,11 +58,11 @@ app.get('/lobby', (req, res) => {
 app.get('/api/state', (req, res) => {
 
     //burde gerne få fat i den specifikke spiller ved at bruge gameid
-    const g = players.get(gameid).player
-    let name = req.session.Brugernavn || null;
+    const g = getCurrentPlayer(req)
+    // let name = req.session.Brugernavn || null;
 
     res.json({
-        player: {name},
+        player: g.name,//{name}
         values: g.getValues(),
         throwCount: g.getThrowCount(),
         results: g.getResults(),
@@ -67,14 +72,9 @@ app.get('/api/state', (req, res) => {
 });
 
 app.post('/game', (req, res) => {
-    const holds = req.body.holds;
 
-    if (holds.length !== 5) {
-        return res.status(400).send("holds skal have 5 booleans")
-    }
-
-    const values = players.get(gameid).throwDice(holds);
-
+    const values = getCurrentPlayer(req).throwDice();
+    const game = getCurrentPlayer(req);
     res.json({
         values,
         throwCount: game.getThrowCount(),
@@ -85,7 +85,7 @@ app.post('/game', (req, res) => {
 });
 
 app.get('/game', (req, res) => {
-    const name = req.session.Brugernavn
+    const name = getCurrentPlayer(req).name;
     if (!name) {
         return res.redirect('/lobby')
     }
@@ -94,7 +94,7 @@ app.get('/game', (req, res) => {
 
 app.post('/api/result', (req, res) => {
     const {index} = req.body;
-
+    const game = getCurrentPlayer(req);
     game.opdPlayerResult(index);
 
     res.json({
@@ -107,6 +107,7 @@ app.post('/api/result', (req, res) => {
 });
 
 app.post('/api/reset-throw', (req, res) => {
+    const game = getCurrentPlayer(req);
     game.resetThrowCount();
     res.json({
         throwCount: game.getThrowCount(),
