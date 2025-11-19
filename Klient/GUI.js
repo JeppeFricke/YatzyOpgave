@@ -2,7 +2,7 @@ import {AppFacade} from "./Facade.js";
 
 const app = new AppFacade();
 
-let hold = new Array(5).fill(false);
+let hold = app.getHolds();
 
 const labels = [
     '1-s',
@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Når der trykkes på knap -> rul alle 5 terninger
 roll.addEventListener('click', async () => {
     try {
-        let data = await app.throwDice(hold);
+        let data = await app.getThrowDice();
 
         // Opdater HTML så terninger viser de rigtige sider
         data.values.forEach((val, i) => {
@@ -76,8 +76,10 @@ classlist.toggle putter en token på hvilket vi kan bruge i css
 * */
 terninger.forEach((t, i) => {
     t.addEventListener('click', () => {
-        if (!hold[i]) {                // kun hvis den ikke er låst
-            hold[i] = true;
+        if (!hold[i]) {
+            // kun hvis den ikke er låst
+            app.setHolds(i)
+            // hold[i] = true;
             t.classList.add('held');     // CSS markerer den som låst
         }
     })
