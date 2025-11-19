@@ -42,7 +42,7 @@ app.post('/lobby', (req, res) => {
     res.redirect('/lobby');
 });
 
-function getCurrentPlayer(req){
+ function getCurrentPlayer(req){
     const playerid = req.session.gameid;
     if(!playerid) return null;
     return players.get(playerid) || null;
@@ -57,7 +57,6 @@ app.get('/lobby', (req, res) => {
 
 app.get('/api/state', (req, res) => {
 
-    //burde gerne få fat i den specifikke spiller ved at bruge gameid
     const g = getCurrentPlayer(req)
     // let name = req.session.Brugernavn || null;
 
@@ -67,7 +66,9 @@ app.get('/api/state', (req, res) => {
         throwCount: g.getThrowCount(),
         results: g.getResults(),
         sum: g.getSum(),
-        total: g.getTotal()
+        total: g.getTotal(),
+        holds: g.getHolds(),
+
     });
 });
 
@@ -96,6 +97,8 @@ app.post('/api/result', (req, res) => {
     const {index} = req.body;
     const game = getCurrentPlayer(req);
     game.opdPlayerResult(index);
+    const {indexx} = req.body;
+    game.setHolds(indexx);
 
     res.json({
         values: game.getValues(),

@@ -1,3 +1,5 @@
+import {name} from "pug";
+
 export class Yatzy {
 
     constructor() {
@@ -5,10 +7,20 @@ export class Yatzy {
         this.throwCount = 0;
         this.results = [15];
         this.playerResults = new Array(15).fill({name: name, value: 0, setFixed: false});
-        this.holds = [false,false,false,false,false];
+        this._holds = [false,false,false,false,false];
     }
 
-    // setName(name) {
+
+    getHolds() {
+        return this._holds;
+    }
+
+
+    setHolds(index) {
+        this._holds[index] = !this._holds[index]
+    }
+
+// setName(name) {
     //     this.playerResults.forEach(r => {
     //         r.name = name;
     //     });
@@ -68,8 +80,8 @@ export class Yatzy {
      * boolean values.
      */
     throwDice() {
-        for (let i = 0; i < this.holds.length; i++) {
-            if (!this.holds[i]) {
+        for (let i = 0; i < this._holds.length; i++) {
+            if (!this._holds[i]) {
                 this.values[i] = Math.floor(Math.random() * 6) + 1;
             }
         }
