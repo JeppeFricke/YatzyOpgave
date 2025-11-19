@@ -3,6 +3,7 @@ import sessions from 'express-session';
 import path from 'path';
 import {Yatzy} from "./Logik.js";
 import {fileURLToPath} from 'url';
+import {Player} from "./Player.js";
 
 const app = express();
 
@@ -23,6 +24,9 @@ app.use(express.static(path.join(__dirname, '../Server')));
 app.use(express.static(__dirname + '/filer'));
 app.use(sessions({secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false}));
 
+//muligvis unødvendig ---------------
+let gameid = 0;
+//----------------------------------
 const game = new Yatzy();
 
 app.post('/lobby', (req, res) => {
