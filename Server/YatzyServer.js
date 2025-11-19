@@ -50,10 +50,9 @@ app.post('/lobby', (req, res) => {
 // send player results.
 
 app.get('/lobby', (req, res) => {
-    for (let i = 0; i < players.size; i++) {
-        res.render('Lobby', {name: players.get(i).name, totalScore: players.get(i).score});
-    }
-})
+
+        res.render('Lobby', {name: getCurrentPlayer(req).name, totalScore: getCurrentPlayer(req).score});
+});
 
 app.get('/api/state', (req, res) => {
 
