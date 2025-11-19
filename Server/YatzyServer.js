@@ -25,41 +25,43 @@ app.use(express.static(__dirname + '/filer'));
 app.use(sessions({secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false}));
 
 //muligvis unødvendig ---------------
-let nextId = 1; // opdateret inde i player
+export let gameid = 0; // opdateret inde i player
+
+// let player = null;
 const players = new Map();
 //----------------------------------
-
-function getCurrentPlayer(req) {
-    const playerId = req.session.playerId;
-    if (!playerId) return null;
-    return players.get(playerId) || null;
-}
+// const game = new Yatzy();
 
 app.post('/lobby', (req, res) => {
     let name = req.body.Brugernavn;
     req.session.Brugernavn = name;
-    //Let gameId
    let player = new Player(name,gameid)
-    players.set(name,player.playerid)
+    players.set(gameid,player)
+    gameid++;
     res.redirect('/lobby');
-   //id = req.session.playerId
 });
 
 // send player results.
+
 app.get('/lobby', (req, res) => {
-    res.render('Lobby', {name: game.playerResults[0].name, totalScore: game.getTotal()});
+    for (let i = 0; i < players.size; i++) {
+        res.render('Lobby', {name: players.get(i).name, totalScore: players.get(i).score});
+    }
 })
 
 app.get('/api/state', (req, res) => {
+
+    //burde gerne få fat i den specifikke spiller ved at bruge gameid
+    const g = players.get(gameid).player
     let name = req.session.Brugernavn || null;
 
     res.json({
         player: {name},
-        values: game.getValues(),
-        throwCount: game.getThrowCount(),
-        results: game.getResults(),
-        sum: game.getSum(),
-        total: game.getTotal()
+        values: g.getValues(),
+        throwCount: g.getThrowCount(),
+        results: g.getResults(),
+        sum: g.getSum(),
+        total: g.getTotal()
     });
 });
 
@@ -70,7 +72,7 @@ app.post('/game', (req, res) => {
         return res.status(400).send("holds skal have 5 booleans")
     }
 
-    const values = game.throwDice(holds);
+    const values = players.get(gameid).throwDice(holds);
 
     res.json({
         values,

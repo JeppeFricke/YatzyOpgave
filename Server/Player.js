@@ -1,17 +1,13 @@
-import {name} from "pug";
 import {Yatzy} from "./Logik.js";
 
 export class Player{
 
-    constructor(playerid, name,gameid) {
-        this._score = 0
+    constructor(name,gameid) {
+        this._score = 0;
         this._name = name;
-        this.gameid = gameid;
-        this.logic = new Yatzy();
+        this._gameid = gameid;
+        this.game = new Yatzy();
         this.holds = [false,false,false,false,false];
-        //Gem values
-        //SPillerresults
-        this.playerid = crypto.randomUUID();
     }
 
 
@@ -22,15 +18,14 @@ export class Player{
     get score() {
         return this._score;
     }
+
+
+    get gameid() {
+        return this._gameid;
+    }
+
     resetround(){
         this.holds.fill(false);
-        this.logic.resetThrowCount();
+        this.game.resetThrowCount();
     }
-
-    get playerid(){
-        return this.playerid;
-    }
-
-
-
 }

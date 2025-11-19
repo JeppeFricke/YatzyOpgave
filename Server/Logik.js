@@ -4,7 +4,7 @@ export class Yatzy {
         this.values = new Array(5).fill(0); // 5 terninger med 0 værdi
         this.throwCount = 0;
         this.results = [15];
-        this.playerResults = new Array(15).fill({name: "", value: 0, setFixed: false});
+        this.playerResults = new Array(15).fill({name: name, value: 0, setFixed: false});
     }
 
     setName(name) {
