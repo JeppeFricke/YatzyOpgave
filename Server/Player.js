@@ -10,11 +10,11 @@ export class Player{
     }
 
 
-    get name() {
+    getName() {
         return this._name;
     }
 
-    get score() {
+    getScore() {
         return this._score;
     }
 

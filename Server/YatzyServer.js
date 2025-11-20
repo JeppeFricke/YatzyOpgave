@@ -29,39 +29,39 @@ export let gameid = 0; // opdateret inde i player
 
 // let player = null;
 const players = new Map();
-//----------------------------------
-// const game = new Yatzy();
 
 app.post('/lobby', (req, res) => {
     let name = req.body.Brugernavn;
     req.session.Brugernavn = name;
-   let player = new Player(name,gameid)
-    players.set(gameid,player)
-    gameid++;
+    let player = new Player(name, gameid)
+    players.set(gameid, player)
     req.session.gameid = gameid;
+    gameid++;
     res.redirect('/lobby');
 });
 
- function getCurrentPlayer(req){
+function getCurrentPlayer(req) {
     const playerid = req.session.gameid;
-    if(!playerid) return null;
+    if (playerid === null) return null;
     return players.get(playerid) || null;
 }
-// send player results.
 
+// send player results.
 app.get('/lobby', (req, res) => {
-    for (let i = 0; i < players.size; i++) {
-        res.render('Lobby', {name: players.get(i).name, totalScore: players.get(i).score});
+    let sumArray = [];
+    for (const player of players.values()) {
+        sumArray.push({playername: player._name, sum: player.game.getTotal()})
     }
+    sumArray = sumArray.sort((a, b) =>  a.sum - b.sum )
+    res.render('Lobby', {sumArray});
 })
 
 app.get('/api/state', (req, res) => {
-
     const g = getCurrentPlayer(req)
     // let name = req.session.Brugernavn || null;
 
     res.json({
-        player: g.name,//{name}
+        player: g.name(),//{name}
         values: g.getValues(),
         throwCount: g.getThrowCount(),
         results: g.getResults(),
@@ -73,9 +73,9 @@ app.get('/api/state', (req, res) => {
 });
 
 app.post('/game', (req, res) => {
-
     const values = getCurrentPlayer(req).throwDice();
     const game = getCurrentPlayer(req);
+
     res.json({
         values,
         throwCount: game.getThrowCount(),
@@ -86,7 +86,7 @@ app.post('/game', (req, res) => {
 });
 
 app.get('/game', (req, res) => {
-    const name = getCurrentPlayer(req).name;
+    const name = getCurrentPlayer(req)._name;
     if (!name) {
         return res.redirect('/lobby')
     }

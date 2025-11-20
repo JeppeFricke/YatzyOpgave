@@ -34,6 +34,8 @@ body
                 tr
                     th Name
                     th Highscore
-                tr
-                    td= name
-                    td= totalScore
+
+                each play in sumArray
+                    tr
+                        td= play.playername
+                        td= play.sum
