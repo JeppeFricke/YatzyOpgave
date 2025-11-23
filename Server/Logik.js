@@ -8,6 +8,7 @@ export class Yatzy {
         this.player = player;
         this.throwCount = 0;
         this.results = [15];
+        this.playerResults = new Array(15).fill({name: name, value: 0, setFixed: false});
         this._holds = [false,false,false,false,false];
     }
 
@@ -33,8 +34,8 @@ export class Yatzy {
     getSum() {
         let sum = 0;
         for (let i = 0; i <= 5; i++) {
-            if (this.player.playerResults[i].setFixed) {
-                sum += this.player.playerResults[i].value;
+            if (this.playerResults[i].setFixed) {
+                sum += this.playerResults[i].value;
 
             }
         }
@@ -48,7 +49,7 @@ export class Yatzy {
      */
     getTotal() {
         let sum = 0;
-        for (const r of this.player.playerResults) {
+        for (const r of this.playerResults) {
             if (r.setFixed) {
                 sum += r.value;
             }
@@ -122,7 +123,7 @@ export class Yatzy {
     }
 
     opdPlayerResult(i) {//resultater skal opdateres somehow
-        this.player.playerResults[i] = {value: this.results[i], setFixed: true};
+        this.playerResults[i] = {value: this.results[i], setFixed: true};
     }
 
 

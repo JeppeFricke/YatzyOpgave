@@ -7,8 +7,6 @@ export class Player{
         this._score = 0;
         this._name = name;
         this._gameid = gameid;
-        //giver playerResults til spiller da de ellers er undefined når gameoverMetode tjekker
-        this.playerResults = new Array(15).fill({name: name, value: 0, setFixed: false});
         this.game = new Yatzy(this);
     };
 
@@ -16,7 +14,7 @@ export class Player{
         this.game.opdPlayerResult(index);
 
 
-        return this.playerResults.every(p=> p.setFixed);
+        return this.game.playerResults.every(p=> p.setFixed);
     }
 
 
