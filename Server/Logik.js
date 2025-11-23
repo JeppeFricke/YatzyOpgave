@@ -31,7 +31,7 @@ export class Yatzy {
      */
     getSum() {
         let sum = 0;
-        for (let i = 0; i < 5; i++) {
+        for (let i = 0; i <= 5; i++) {
             if (this.playerResults[i].setFixed) {
                 sum += this.playerResults[i].value;
             }
@@ -73,6 +73,10 @@ export class Yatzy {
      */
     resetThrowCount() {
         this.throwCount = 0;
+    }
+
+    resetHolds() {
+        this._holds = [false, false, false, false, false];
     }
 
     /**

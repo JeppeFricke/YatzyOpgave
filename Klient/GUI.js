@@ -1,55 +1,52 @@
 import {AppFacade} from "./Facade.js";
 
-const app = new AppFacade();
+document.addEventListener("DOMContentLoaded", async () => {
+    const app = new AppFacade();
 
-let hold = app.getHolds();
+    const terninger = document.querySelectorAll('.terning')
+    const turn = document.getElementById('Turn')
+    let roll = document.getElementById('Roll');
+    const divResult = document.getElementById('Resultat')
 
-const labels = [
-    '1-s',
-    '2-s',
-    '3-s',
-    '4-s',
-    '5-s',
-    '6-s',
-    "One pair",
-    "Two pairs",
-    "Three same",
-    "Four same",
-    "Full house",
-    "Small straight",
-    "Large straight",
-    "Chance",
-    "Yatzy"
-];
+    let hold = await app.getHolds();
 
-const terninger = document.querySelectorAll('.terning')
-const turn = document.getElementById('Turn')
-let roll = document.getElementById('Roll');
-const divResult = document.getElementById('Resultat')
+    const labels = [
+        '1-s', '2-s', '3-s', '4-s', '5-s', '6-s',
+        "One pair", "Two pairs", "Three same",
+        "Four same", "Full house", "Small straight",
+        "Large straight", "Chance", "Yatzy"
+    ];
 
-function opret() {
+    // Opretter labels og knapper til resultaterne
     for (let i = 0; i < labels.length; i++) {
-        divResult.innerHTML +=
-            `<p>
-            <span class="label">${labels[i]}:</span>
-            <button class="result">0</button>
-            </p>
-            `;
+        divResult.innerHTML += `
+            <p>
+                <span class="label">${labels[i]}:</span>
+                <button class="result">0</button>
+            </p>`;
     }
-}
 
-// Opretter labels og knapper til resultaterne
-document.addEventListener("DOMContentLoaded", () => {
-    opret();
-});
+    /*
+    Dette gør at for hver terning tilføjer vi en eventlistener der ændrer
+    hold til den modsatte værdi ved da ! ændrer det til det modsatte.
+    classlist.toggle putter en token på hvilket vi kan bruge i css
+    **/
+    terninger.forEach((t, i) => {
+        t.addEventListener('click', async() => {
+            if (!hold[i]) {
+                // kun hvis den ikke er låst
+                await app.opdHolds(i)
+                hold[i] = true;
+                t.classList.add('held'); // CSS markerer den som låst
+            }
+        })
+    })
 
-// Når der trykkes på knap -> rul alle 5 terninger
-roll.addEventListener('click', async () => {
-    try {
-        let data = await app.getThrowDice();
-
+    // Når der trykkes på knap -> rul alle 5 terninger
+    roll.addEventListener('click', async () => {
+        const data = await app.throwDice();
         // Opdater HTML så terninger viser de rigtige sider
-        data.values.forEach((val, i) => {
+        data.forEach((val, i) => {
             const terningeDiv = document.getElementById("terning" + (i + 1));
             if (hold[i]) {
                 terningeDiv.classList.add('held');
@@ -57,37 +54,18 @@ roll.addEventListener('click', async () => {
                 terningeDiv.className = "terning terning-" + val;
         });
 
-        // Let throwCount = game.getThrowCount();
         const throwCount = await app.getThrowcount();
+        console.log(throwCount)
         turn.textContent = 'Turn: ' + throwCount;
         roll.disabled = throwCount >= 3;
 
-        await updaterResult()
-    } catch (err) {
-        console.error("Fejl: ", err);
-        alert("Nogik gik galt: " + err.message);
-    }
+        await updaterResult(app, divResult, roll, turn, hold)
+    });
+    await updaterResult(app, divResult, roll, turn, hold)
 });
 
-/*
-Dette gør at for hver terning tilføjer vi en eventlistener der ændrer
-hold til den modsatte værdi ved da ! ændrer det til det modsatte.
-classlist.toggle putter en token på hvilket vi kan bruge i css
-* */
-terninger.forEach((t, i) => {
-    t.addEventListener('click', () => {
-        if (!hold[i]) {
-            // kun hvis den ikke er låst
-            app.setHolds(i)
-            // hold[i] = true;
-            t.classList.add('held');     // CSS markerer den som låst
-        }
-    })
-})
-
-
 //---------------- Dette er anden div ----------------
-async function updaterResult() {
+async function updaterResult(app, divResult, roll, turn, hold) {
     const resultButton = divResult.querySelectorAll(".result");
 
     const [results, total, sum, throwCount]
@@ -99,10 +77,10 @@ async function updaterResult() {
     ]);
 
     resultButton.forEach((btn, i) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async() => {
             if (btn.disabled) return;
 
-            app.opdPlayerResult(i);
+            await app.opdPlayerResult(i);
 
             // Lås valgt knap permanent
             btn.disabled = true;
@@ -114,11 +92,16 @@ async function updaterResult() {
                     r.disabled = true;
                 }
             });
-            hold.fill(false);
-            roll.disabled = false;
-            app.resetThrowCount();
 
-            turn.textContent = 'Turn: ' + throwCount;
+            const result = await app.resetRound();
+
+            hold.fill(false);
+            document.querySelectorAll('.terning').forEach(t => {
+                t.classList.remove('held');
+            });
+
+            roll.disabled = false;
+            turn.textContent = 'Turn: ' + result.throwCount;
         });
     });
 
@@ -135,11 +118,3 @@ async function updaterResult() {
         }
     });
 }
-
-
-
-
-
-
-
-
