@@ -6,9 +6,9 @@ import {Player} from "./Player.js";
 
 const app = express();
 
-const host = '192.168.0.148';
+const host = 'localhost';
 const port = 8000;
-//http://192.168.0.148:8000/lobby
+//http://localhost:8000/lobby
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -56,74 +56,74 @@ app.get('/lobby', (req, res) => {
 })
 
 app.get('/api/state', (req, res) => {
-    const g = getCurrentPlayer(req)
+    const currentPlayer = getCurrentPlayer(req)
 
     res.json({
-        player: g.getName(), //{name}
-        throwCount: g.game.getThrowCount(),
-        results: g.game.getResults(),
-        sum: g.game.getSum(),
-        total: g.game.getTotal(),
-        holds: g.game.getHolds(),
+        player: currentPlayer.getName(), //{name}
+        throwCount: currentPlayer.game.getThrowCount(),
+        results: currentPlayer.game.getResults(),
+        sum: currentPlayer.game.getSum(),
+        total: currentPlayer.game.getTotal(),
+        holds: currentPlayer.game.getHolds(),
     });
 });
 
 app.post('/game', (req, res) => {
     const values = getCurrentPlayer(req).game.throwDice();
-    const game = getCurrentPlayer(req);
+    const currentPlayer = getCurrentPlayer(req);
 
     res.json({
         values,
-        throwCount: game.game.getThrowCount(),
-        results: game.game.getResults(),
-        sum: game.game.getSum(),
-        total: game.game.getTotal(),
+        throwCount: currentPlayer.game.getThrowCount(),
+        results: currentPlayer.game.getResults(),
+        sum: currentPlayer.game.getSum(),
+        total: currentPlayer.game.getTotal(),
     });
 });
 
 app.get('/game', (req, res) => {
-    const player = getCurrentPlayer(req);
+    const currentPlayer = getCurrentPlayer(req);
 
-    if (!player) {
+    if (!currentPlayer) {
         return res.redirect('/lobby')
     }
 
-    const name = player._name
+    const name = currentPlayer._name
     res.render('Game', {name})
 })
 
 app.post('/api/result', (req, res) => {
     const {index} = req.body;
-    const game = getCurrentPlayer(req);
-    game.game.opdPlayerResult(index);
+    const currentPlayer = getCurrentPlayer(req);
+    currentPlayer.game.opdPlayerResult(index);
 
     res.json({
-        values: game.game.getValues(),
-        throwCount: game.game.getThrowCount(),
-        results: game.game.getResults(),
-        sum: game.game.getSum(),
-        total: game.game.getTotal(),
+        values: currentPlayer.game.getValues(),
+        throwCount: currentPlayer.game.getThrowCount(),
+        results: currentPlayer.game.getResults(),
+        sum: currentPlayer.game.getSum(),
+        total: currentPlayer.game.getTotal(),
     });
 });
 
 app.post('/api/holds', (req, res) => {
     const { index } = req.body;
-    const game = getCurrentPlayer(req);
-    game.game.setHolds(index);
+    const currentPlayer = getCurrentPlayer(req);
+    currentPlayer.game.setHolds(index);
 
     res.json({
-        holds: game.game.getHolds(),
-        values: game.game.getValues()
+        holds: currentPlayer.game.getHolds(),
+        values: currentPlayer.game.getValues()
     });
 });
 
 app.post('/api/reset-round', (req, res) => {
-    const game = getCurrentPlayer(req);
-    game.game.resetThrowCount();
-    game.game.resetHolds();
+    const currentPlayer = getCurrentPlayer(req);
+    currentPlayer.game.resetThrowCount();
+    currentPlayer.game.resetHolds();
     res.json({
-        throwCount: game.game.getThrowCount(),
-        holds: game.game.getHolds()
+        throwCount: currentPlayer.game.getThrowCount(),
+        holds: currentPlayer.game.getHolds()
     });
 });
 
