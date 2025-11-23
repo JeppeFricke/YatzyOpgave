@@ -3,7 +3,7 @@ import sessions from 'express-session';
 import path from 'path';
 import {fileURLToPath} from 'url';
 import {Player} from "./Player.js";
-import req from "express/lib/request.js";
+
 
 const app = express();
 
@@ -45,9 +45,6 @@ app.post('/lobby', (req, res) => {
     if (playerid === null) return null;
     return players.get(playerid) || null;
 }
-
-
-
 
 // send player results.
 app.get('/lobby', (req, res) => {
@@ -96,14 +93,12 @@ app.get('/game', (req, res) => {
     res.render('Game', {name})
 })
 
-function gameOver(player){
-    return player?.playerResults?.every(p => p.setFixed);
-}
+
 app.post('/api/result', (req, res) => {
     const {index} = req.body;
     const currentPlayer = getCurrentPlayer(req);
     currentPlayer.game.opdPlayerResult(index);
-    const over= gameOver(currentPlayer);
+    const over= currentPlayer.checkGameOver(index);
 
     res.json({
         values: currentPlayer.game.getValues(),
@@ -111,7 +106,7 @@ app.post('/api/result', (req, res) => {
         results: currentPlayer.game.getResults(),
         sum: currentPlayer.game.getSum(),
         total: currentPlayer.game.getTotal(),
-        gameover: over,
+        gameover: over, //sender gameover state med hver gang.
     });
 });
 

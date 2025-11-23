@@ -1,7 +1,8 @@
 import {name} from "pug";
 import {Player} from "./Player.js"
 export class Yatzy {
-
+        //har givet yatzy en player så den kan opdatere det korrekte
+        //spiller objekt
     constructor(player) {
         this.values = new Array(5).fill(0); // 5 terninger med 0 værdi
         this.player = player;
