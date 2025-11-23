@@ -26,6 +26,9 @@ body
                 input(class="input-create" type="text" name="Brugernavn" placeholder="Skriv navn")
                 button(class="button-create" type="submit") Opret spiller
 
+            if name
+                p #{name} er klar til at vinde!
+
             button(class="button-startGame" onclick = "startGame()") Start game
 
         div(class="layout-right")

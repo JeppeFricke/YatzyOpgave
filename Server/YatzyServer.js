@@ -49,11 +49,12 @@ app.post('/lobby', (req, res) => {
 // send player results.
 app.get('/lobby', (req, res) => {
     let sumArray = [];
+    const name = req.session.Brugernavn;
     for (const player of players.values()) {
         sumArray.push({playername: player._name, sum: player.game.getTotal()})
     }
     sumArray = sumArray.sort((a, b) =>  a.sum + b.sum )
-    res.render('Lobby', {sumArray});
+    res.render('Lobby', {name, sumArray});
 })
 
 app.get('/api/state', (req, res) => {
