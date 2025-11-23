@@ -9,7 +9,7 @@ export class Yatzy {
         this.throwCount = 0;
         this.results = [15];
         this.playerResults = new Array(15).fill({name: name, value: 0, setFixed: false});
-        this._holds = [false,false,false,false,false];
+        this._holds = new Array(5).fill(false);
     }
 
 

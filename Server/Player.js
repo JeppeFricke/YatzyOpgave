@@ -10,10 +10,14 @@ export class Player{
         this.game = new Yatzy(this);
     };
 
-    checkGameOver(index){
+
+    /**
+     *kontrollerer om spillet slutter.
+     * @param index
+     * @returns boolean
+     */
+         checkGameOver(index){
         this.game.opdPlayerResult(index);
-
-
         return this.game.playerResults.every(p=> p.setFixed);
     }
 
