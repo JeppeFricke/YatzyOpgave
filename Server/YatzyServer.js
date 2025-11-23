@@ -4,6 +4,7 @@ import path from 'path';
 import {fileURLToPath} from 'url';
 import {Player} from "./Player.js";
 
+
 const app = express();
 
 const host = 'localhost';
@@ -39,7 +40,7 @@ app.post('/lobby', (req, res) => {
     res.redirect('/lobby');
 });
 
-function getCurrentPlayer(req) {
+ function getCurrentPlayer(req) {
     const playerid = req.session.gameid;
     if (playerid === null) return null;
     return players.get(playerid) || null;
@@ -93,10 +94,12 @@ app.get('/game', (req, res) => {
     res.render('Game', {name})
 })
 
+
 app.post('/api/result', (req, res) => {
     const {index} = req.body;
     const currentPlayer = getCurrentPlayer(req);
     currentPlayer.game.opdPlayerResult(index);
+    const over= currentPlayer.checkGameOver(index);
 
     res.json({
         values: currentPlayer.game.getValues(),
@@ -104,6 +107,7 @@ app.post('/api/result', (req, res) => {
         results: currentPlayer.game.getResults(),
         sum: currentPlayer.game.getSum(),
         total: currentPlayer.game.getTotal(),
+        gameover: over, //sender gameover state med hver gang.
     });
 });
 

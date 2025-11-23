@@ -80,7 +80,12 @@ async function updaterResult(app, divResult, roll, turn, hold) {
         btn.addEventListener('click', async() => {
             if (btn.disabled) return;
 
-            await app.opdPlayerResult(i);
+            //kontrollerer om spil er slut og sender til lobby hvis det er
+            const resultat = await app.opdPlayerResult(i);
+            if(resultat.gameover/*=== true*/){
+                window.location.href = '/lobby';
+                return;
+            }
 
             // Lås valgt knap permanent
             btn.disabled = true;
@@ -94,6 +99,7 @@ async function updaterResult(app, divResult, roll, turn, hold) {
             });
 
             const result = await app.resetRound();
+
 
             hold.fill(false);
             document.querySelectorAll('.terning').forEach(t => {

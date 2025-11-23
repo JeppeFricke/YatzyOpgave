@@ -1,9 +1,11 @@
 import {name} from "pug";
-
+import {Player} from "./Player.js"
 export class Yatzy {
-
-    constructor() {
+        //har givet yatzy en player så den kan opdatere det korrekte
+        //spiller objekt
+    constructor(player) {
         this.values = new Array(5).fill(0); // 5 terninger med 0 værdi
+        this.player = player;
         this.throwCount = 0;
         this.results = [15];
         this.playerResults = new Array(15).fill({name: name, value: 0, setFixed: false});
@@ -34,10 +36,12 @@ export class Yatzy {
         for (let i = 0; i <= 5; i++) {
             if (this.playerResults[i].setFixed) {
                 sum += this.playerResults[i].value;
+
             }
         }
         return sum;
     }
+
 
     /**
      * Returns the total of all point
@@ -121,6 +125,7 @@ export class Yatzy {
     opdPlayerResult(i) {//resultater skal opdateres somehow
         this.playerResults[i] = {value: this.results[i], setFixed: true};
     }
+
 
 // -------------------------------------------------------------------------
 
