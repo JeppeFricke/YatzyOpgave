@@ -1,7 +1,6 @@
 import express from 'express';
 import sessions from 'express-session';
 import path from 'path';
-import {Yatzy} from "./Logik.js";
 import {fileURLToPath} from 'url';
 import {Player} from "./Player.js";
 
@@ -65,71 +64,81 @@ app.get('/lobby', (req, res) => {
     for (const player of players.values()) {
         sumArray.push({playername: player._name, sum: player.game.getTotal()})
     }
-    sumArray = sumArray.sort((a, b) =>  a.sum - b.sum )
+    sumArray = sumArray.sort((a, b) =>  a.sum + b.sum )
     res.render('Lobby', {sumArray});
 })
 
 app.get('/api/state', (req, res) => {
-    const g = getCurrentPlayer(req)
-    // let name = req.session.Brugernavn || null;
+    const currentPlayer = getCurrentPlayer(req)
 
     res.json({
-        player: g.name(),//{name}
-        values: g.getValues(),
-        throwCount: g.getThrowCount(),
-        results: g.getResults(),
-        sum: g.getSum(),
-        total: g.getTotal(),
-        holds: g.getHolds(),
-
+        player: currentPlayer.getName(), //{name}
+        throwCount: currentPlayer.game.getThrowCount(),
+        results: currentPlayer.game.getResults(),
+        sum: currentPlayer.game.getSum(),
+        total: currentPlayer.game.getTotal(),
+        holds: currentPlayer.game.getHolds(),
     });
 });
 
 app.post('/game', (req, res) => {
-    const values = getCurrentPlayer(req).throwDice();
-    const game = getCurrentPlayer(req);
+    const values = getCurrentPlayer(req).game.throwDice();
+    const currentPlayer = getCurrentPlayer(req);
 
     res.json({
         values,
-        throwCount: game.getThrowCount(),
-        results: game.getResults(),
-        sum: game.getSum(),
-        total: game.getTotal(),
+        throwCount: currentPlayer.game.getThrowCount(),
+        results: currentPlayer.game.getResults(),
+        sum: currentPlayer.game.getSum(),
+        total: currentPlayer.game.getTotal(),
     });
 });
 
 app.get('/game', (req, res) => {
-    const name = getCurrentPlayer(req)._name;
-    if (!name) {
+    const currentPlayer = getCurrentPlayer(req);
+
+    if (!currentPlayer) {
         return res.redirect('/lobby')
     }
+
+    const name = currentPlayer._name
     res.render('Game', {name})
 })
 
 app.post('/api/result', (req, res) => {
     const {index} = req.body;
-    const game = getCurrentPlayer(req);
-    game.opdPlayerResult(index);
-    const {indexx} = req.body;
-    game.setHolds(indexx);
+    const currentPlayer = getCurrentPlayer(req);
+    currentPlayer.game.opdPlayerResult(index);
 
     res.json({
-        values: game.getValues(),
-        throwCount: game.getThrowCount(),
-        results: game.getResults(),
-        sum: game.getSum(),
-        total: game.getTotal(),
+        values: currentPlayer.game.getValues(),
+        throwCount: currentPlayer.game.getThrowCount(),
+        results: currentPlayer.game.getResults(),
+        sum: currentPlayer.game.getSum(),
+        total: currentPlayer.game.getTotal(),
     });
 });
 
-app.post('/api/reset-throw', (req, res) => {
-    const game = getCurrentPlayer(req);
-    game.resetThrowCount();
+app.post('/api/holds', (req, res) => {
+    const { index } = req.body;
+    const currentPlayer = getCurrentPlayer(req);
+    currentPlayer.game.setHolds(index);
+
     res.json({
-        throwCount: game.getThrowCount(),
+        holds: currentPlayer.game.getHolds(),
+        values: currentPlayer.game.getValues()
     });
 });
-//muligvis skrive en metode ligesom reset throw med holds
+
+app.post('/api/reset-round', (req, res) => {
+    const currentPlayer = getCurrentPlayer(req);
+    currentPlayer.game.resetThrowCount();
+    currentPlayer.game.resetHolds();
+    res.json({
+        throwCount: currentPlayer.game.getThrowCount(),
+        holds: currentPlayer.game.getHolds()
+    });
+});
 
 app.listen(port, host, () => console.log('Lytter på port ' + port + ' ...'));
 
