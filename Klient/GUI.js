@@ -115,6 +115,7 @@ async function updaterResult(app, divResult, roll, turn, hold) {
             totalBox.value = String(total)
             sumBox.value = String(sum);
             btn.disabled = false;
+
         }
     });
 }

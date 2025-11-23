@@ -1,4 +1,5 @@
 import {Yatzy} from "./Logik.js";
+import {name} from "pug";
 
 export class Player{
 
@@ -6,7 +7,8 @@ export class Player{
         this._score = 0;
         this._name = name;
         this._gameid = gameid;
-        this.game = new Yatzy();
+        this.playerResults = new Array(15).fill({name: name, value: 0, setFixed: false});
+        this.game = new Yatzy(this);
     }
 
 
