@@ -34,10 +34,12 @@ export class Yatzy {
         for (let i = 0; i < 5; i++) {
             if (this.playerResults[i].setFixed) {
                 sum += this.playerResults[i].value;
+
             }
         }
         return sum;
     }
+
 
     /**
      * Returns the total of all point
@@ -117,6 +119,7 @@ export class Yatzy {
     opdPlayerResult(i) {//resultater skal opdateres somehow
         this.playerResults[i] = {value: this.results[i], setFixed: true};
     }
+
 
 // -------------------------------------------------------------------------
 

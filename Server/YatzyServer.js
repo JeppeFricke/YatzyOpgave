@@ -46,6 +46,19 @@ function getCurrentPlayer(req) {
     return players.get(playerid) || null;
 }
 
+function gameOver(player){
+    return player.playerResults.every(p => p.setFixed);
+}
+//returner spiller tilbage til lobby efter færdiggjortspil
+app.get('/game',(req,res =>{
+    const player = getCurrentPlayer(req);
+
+    if(gameOver(player)){
+        return res.redirect('/lobby');
+    }
+    return res.render('game',{player});
+}));
+
 // send player results.
 app.get('/lobby', (req, res) => {
     let sumArray = [];
