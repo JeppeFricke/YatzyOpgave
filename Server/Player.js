@@ -3,7 +3,6 @@ import {Yatzy} from "./Logik.js";
 export class Player{
 
     constructor(name,gameid) {
-        this._score = 0;
         this._name = name;
         this._gameid = gameid;
         this.game = new Yatzy(this);

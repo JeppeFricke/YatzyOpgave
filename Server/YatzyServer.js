@@ -113,16 +113,10 @@ app.post('/api/result', (req, res) => {
         if (score > currentBest) {
             highscores.set(name, score);
         }
-
         currentPlayer.newGame();
     }
 
     res.json({
-        values: currentPlayer.game.getValues(),
-        throwCount: currentPlayer.game.getThrowCount(),
-        results: currentPlayer.game.getResults(),
-        sum: currentPlayer.game.getSum(),
-        total: currentPlayer.game.getTotal(),
         gameover: over, //sender gameover state med hver gang.
     });
 });
