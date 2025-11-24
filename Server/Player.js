@@ -27,8 +27,7 @@ export class Player{
         return this._gameid;
     }
 
-    resetround(){
-        this.game._holds.fill(false);
-        this.game.resetThrowCount();
+    newGame(){
+        this.game = new Yatzy(this);
     }
 }

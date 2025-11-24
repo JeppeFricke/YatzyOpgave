@@ -27,6 +27,8 @@ export let gameid = 0;
 
 const players = new Map();
 
+const highscores = new Map();
+
 app.post('/lobby', (req, res) => {
     let name = req.body.Brugernavn;
     req.session.Brugernavn = name;
@@ -39,19 +41,24 @@ app.post('/lobby', (req, res) => {
 
  function getCurrentPlayer(req) {
     const playerid = req.session.gameid;
-    if (playerid === null) return null;
+    if (playerid == null) return null;
     return players.get(playerid) || null;
 }
 
 // Player scoreliste på lobby
 app.get('/lobby', (req, res) => {
-    let sumArray = [];
     const name = req.session.Brugernavn;
-    for (const player of players.values()) {
-        sumArray.push({playername: player._name, sum: player.game.getTotal()})
+
+    // Konverter highscores Map til et array
+    let highscoreArray = [];
+    for (const [playername, bestScore] of highscores.entries()) {
+        highscoreArray.push({playername, score: bestScore});
     }
-    sumArray = sumArray.sort((a, b) =>  b.sum - a.sum)
-    res.render('Lobby', {name, sumArray});
+
+    // Sortér arrayet efter score
+    highscoreArray = highscoreArray.sort((a, b) => b.score - a.score);
+
+    res.render('Lobby', {name, highscoreArray});
 })
 
 app.get('/api/state', (req, res) => {
@@ -97,6 +104,18 @@ app.post('/api/result', (req, res) => {
     const currentPlayer = getCurrentPlayer(req);
     currentPlayer.game.opdPlayerResult(index);
     const over= currentPlayer.checkGameOver(index);
+
+    if (over) {
+        const name = currentPlayer.getName();
+        const score = currentPlayer.game.getTotal();
+
+        const currentBest = highscores.get(name) ?? 0;
+        if (score > currentBest) {
+            highscores.set(name, score);
+        }
+
+        currentPlayer.newGame();
+    }
 
     res.json({
         values: currentPlayer.game.getValues(),
