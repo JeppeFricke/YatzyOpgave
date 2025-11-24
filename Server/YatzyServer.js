@@ -4,7 +4,6 @@ import path from 'path';
 import {fileURLToPath} from 'url';
 import {Player} from "./Player.js";
 
-
 const app = express();
 
 const host = 'localhost';
@@ -24,10 +23,8 @@ app.use(express.static(path.join(__dirname, '../Server')));
 app.use(express.static(__dirname + '/filer'));
 app.use(sessions({secret: 'hemmelig', saveUninitialized: true, cookie: {maxAge: 1000 * 60 * 20}, resave: false}));
 
-//muligvis unødvendig ---------------
-export let gameid = 0; // opdateret inde i player
+export let gameid = 0;
 
-// let player = null;
 const players = new Map();
 
 app.post('/lobby', (req, res) => {
@@ -46,14 +43,14 @@ app.post('/lobby', (req, res) => {
     return players.get(playerid) || null;
 }
 
-// send player results.
+// Player scoreliste på lobby
 app.get('/lobby', (req, res) => {
     let sumArray = [];
     const name = req.session.Brugernavn;
     for (const player of players.values()) {
         sumArray.push({playername: player._name, sum: player.game.getTotal()})
     }
-    sumArray = sumArray.sort((a, b) =>  a.sum + b.sum )
+    sumArray = sumArray.sort((a, b) =>  b.sum - a.sum)
     res.render('Lobby', {name, sumArray});
 })
 
@@ -61,7 +58,7 @@ app.get('/api/state', (req, res) => {
     const currentPlayer = getCurrentPlayer(req)
 
     res.json({
-        player: currentPlayer.getName(), //{name}
+        player: currentPlayer.getName(),
         throwCount: currentPlayer.game.getThrowCount(),
         results: currentPlayer.game.getResults(),
         sum: currentPlayer.game.getSum(),
@@ -126,6 +123,7 @@ app.post('/api/reset-round', (req, res) => {
     const currentPlayer = getCurrentPlayer(req);
     currentPlayer.game.resetThrowCount();
     currentPlayer.game.resetHolds();
+
     res.json({
         throwCount: currentPlayer.game.getThrowCount(),
         holds: currentPlayer.game.getHolds()

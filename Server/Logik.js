@@ -1,8 +1,7 @@
 import {name} from "pug";
-import {Player} from "./Player.js"
 export class Yatzy {
-        //har givet yatzy en player så den kan opdatere det korrekte
-        //spiller objekt
+
+    //spiller objekt
     constructor(player) {
         this.values = new Array(5).fill(0); // 5 terninger med 0 værdi
         this.player = player;
@@ -12,24 +11,22 @@ export class Yatzy {
         this._holds = new Array(5).fill(false);
     }
 
-
+    /**
+     * Returns the holds.
+     */
     getHolds() {
         return this._holds;
     }
 
-
+    /**
+     * Change hold with index to false.
+     */
     setHolds(index) {
         this._holds[index] = !this._holds[index]
     }
 
-// setName(name) {
-    //     this.playerResults.forEach(r => {
-    //         r.name = name;
-    //     });
-    // }
-
     /**
-     * Returns the sum of the first 6 results
+     * Returns the sum of the first 6 results.
      */
     getSum() {
         let sum = 0;
@@ -42,10 +39,9 @@ export class Yatzy {
         return sum;
     }
 
-
     /**
-     * Returns the total of all point
-     * If the sum is larger than 63 then the bonus will be added (50 points)
+     * Returns the total of all point.
+     * If the sum is larger than 63 then the bonus will be added (50 points).
      */
     getTotal() {
         let sum = 0;
@@ -79,6 +75,9 @@ export class Yatzy {
         this.throwCount = 0;
     }
 
+    /**
+     * Resets the holds.
+     */
     resetHolds() {
         this._holds = [false, false, false, false, false];
     }
@@ -122,10 +121,12 @@ export class Yatzy {
         return this.results;
     }
 
-    opdPlayerResult(i) {//resultater skal opdateres somehow
+    /**
+     * Updating playerResult array with index with result and set fixed to true.
+     */
+    opdPlayerResult(i) {
         this.playerResults[i] = {value: this.results[i], setFixed: true};
     }
-
 
 // -------------------------------------------------------------------------
 
@@ -135,7 +136,6 @@ export class Yatzy {
      * // Index 0 is not used.
      * // Note: This method can be used in several of the following methods.
      * */
-
     frequency() {
         const frequencyArray = new Array(7).fill(0);
         for (let i = 0; i < this.values.length; i++) {
